@@ -6,4 +6,11 @@
 .claude/**
 wrangler.jsonc
 CNAME
+content
+content/**
+scripts
+scripts/**
 node_modules
+node_modules/**
+package.json
+package-lock.json

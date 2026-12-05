@@ -8,6 +8,8 @@
   const USERNAME = SITE.username || USER.toLowerCase();
   const SHELL = SITE.shell || "zsh";
   const CPU = SITE.cpu || "13th Gen Intel(R) Core(TM) i5";
+  const OS = SITE.os || "Arch Linux";
+  const KERNEL = SITE.kernel || "Linux 6.x-arch1-1";
   const FS = {};
 
   function addDir(path, extra) {
@@ -68,9 +70,9 @@
     "[extra]\nInclude = /etc/pacman.d/mirrorlist\n"
   );
   addFile("/etc/pacman.d/mirrorlist", "Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n");
-  addFile("/etc/motd", "welcome to " + USER + "'s imaginary " + (SITE.os || "Arch Linux") + " box.\n");
-  addFile("/etc/issue", "Arch Linux \\r \\m\n");
-  addFile("/proc/version", "Linux version 6.x-arch1-1 (Arch Linux)\n");
+  addFile("/etc/motd", "welcome to " + USER + "'s imaginary " + OS + " box.\n");
+  addFile("/etc/issue", OS + " \\r \\m\n");
+  addFile("/proc/version", `${KERNEL.replace(" ", " version ")} (${OS})\n`);
   addFile(
     "/proc/cpuinfo",
     "processor\t: 0\n" +

@@ -53,13 +53,36 @@
 
   function renderSiteValues() {
     const site = DATA.site || {};
+    const values = {
+      ...site,
+      system: [site.os, site.architecture].filter(Boolean).join(" "),
+    };
 
     document.querySelectorAll("[data-site]").forEach((element) => {
-      const value = site[element.dataset.site];
+      const value = values[element.dataset.site];
       element.textContent = Array.isArray(value)
         ? value.join(" · ")
         : value ?? "";
     });
+
+    if (site.name) {
+      document.querySelectorAll(".panel-brand, [data-site-owner]").forEach((element) => {
+        element.textContent = site.name;
+      });
+    }
+
+    if (site.name && site.hostname) {
+      const prompt = `${site.name}@${site.hostname}`;
+      document.querySelectorAll(".term-titlebar .term-title > b, .fi-head, .prompt > .p-loc, .cmd-line > .p-loc")
+        .forEach((element) => { element.textContent = prompt; });
+    }
+
+    const github = DATA.socials?.find((social) => social.name === "github");
+    if (github) {
+      document.querySelectorAll("[data-site-owner]").forEach((element) => {
+        element.href = github.url;
+      });
+    }
   }
 
   function init() {

@@ -27,6 +27,8 @@
   const TERMINAL = SITE.terminal || "Alacritty";
   const EDITOR = SITE.editor || "nvim";
   const CPU = SITE.cpu || "13th Gen Intel(R) Core(TM) i5";
+  const ARCHITECTURE = SITE.architecture || "x86_64";
+  const KERNEL = SITE.kernel || "Linux 6.x-arch1-1";
   Object.keys(BLOGS).forEach((s) => (ROUTE["~/blog/" + s] = BLOGS[s]));
 
   function expand(p) {
@@ -699,7 +701,8 @@
       clear() { output.innerHTML = ""; },
       uname(arg) {
         if ((arg || "").includes("a")) {
-          print("Linux arch 6.x-arch1-1 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux");
+          const [system, ...version] = KERNEL.split(" ");
+          print(`${system} ${HOST} ${version.join(" ")} #1 SMP PREEMPT_DYNAMIC ${ARCHITECTURE} GNU/Linux`);
         } else {
           print("Linux");
         }
@@ -728,7 +731,7 @@
         print(" 8080 pts/0    00:00:00 ps");
       },
       lscpu() {
-        print("Architecture:            x86_64");
+        print("Architecture:            " + ARCHITECTURE);
         print("CPU(s):                  12");
         print("Model name:              " + CPU);
         print("CPU max MHz:             4500.0000");
@@ -861,7 +864,7 @@
           : "";
 
         print(
-          (SITE.os || "Arch Linux") + " x86_64 · " + promptLocation(),
+          (SITE.os || "Arch Linux") + " " + ARCHITECTURE + " · " + promptLocation(),
           "accent"
         );
 

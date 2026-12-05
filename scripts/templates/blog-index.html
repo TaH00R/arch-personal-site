@@ -1,0 +1,34 @@
+  <main id="main" class="desktop desktop-surface">
+    <section class="terminal window">
+      <div class="term-titlebar">
+        <span class="term-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span>
+        <span class="term-title"><b>{{prompt}}</b>: ~/blog</span>
+        <span></span>
+      </div>
+
+      <div class="term-body">
+        <div class="prompt">
+          <span class="p-loc">{{prompt}}</span>
+          <span class="p-path">~/blog</span>
+          <span class="p-sym">$</span>
+          <span class="p-cmd">ls <span class="flag">-l</span> <span class="arg">~/blog</span></span>
+        </div>
+
+        <div class="ls">
+          <div class="ls-total">total {{count}}</div>
+{{rows}}
+        </div>
+
+        <div class="cmd">
+          <div class="cmd-output"></div>
+          <div class="cmd-line">
+            <span class="p-loc">{{prompt}}</span>
+            <span class="p-path">~/blog</span>
+            <span class="p-sym">$</span>
+            <input class="cmd-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="terminal command input" />
+          </div>
+          <div class="cmd-hint">type <kbd>help</kbd> or just click a folder. try <kbd>open http-bench</kbd>, <kbd>cd ~</kbd>.</div>
+        </div>
+      </div>
+    </section>
+  </main>

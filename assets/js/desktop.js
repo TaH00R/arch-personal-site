@@ -40,6 +40,7 @@
     "</svg>";
 
   const TRACKS = DATA.music || [];
+  const PHOTOS = DATA.photos || [];
 
   const DOCS = {
     "projects.md": {
@@ -775,7 +776,7 @@
     const focus = Array.isArray(SITE.focus) ? SITE.focus.join(" · ") : "";
     const info = [
       ["host", USER + "@" + (SITE.hostname || "arch")],
-      ["os", (SITE.os || "Arch Linux") + " x86_64"],
+      ["os", (SITE.os || "Arch Linux") + " " + (SITE.architecture || "x86_64")],
       ["kernel", SITE.kernel || "Linux 6.x-arch1-1"],
       ["wm", (SITE.desktop || "Hyprland") + " · " + (SITE.compositor || "Wayland")],
       ["shell", SITE.shell || "zsh"],

@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "build:site": "node scripts/build-site.mjs",
+    "check:site": "node scripts/build-site.mjs --check"
+  },
+  "devDependencies": {
+    "markdown-it": "15.0.3",
+    "yaml": "2.9.1"
+  }
+}
