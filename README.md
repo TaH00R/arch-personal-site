@@ -51,3 +51,11 @@ Keep a post's filename when editing it if you want its URL to stay the same. To 
 1. Sign in and generate a [personal WakaTime OAuth token](https://wakatime.com/oauth). If you use an OAuth app instead, request the `read_summaries` scope.
 2. Store the token as `WAKATIME_ACCESS_TOKEN` in the server's environment variables. Use the Vercel project settings for a hosted deployment or `.env.local` with `vercel dev` for local testing. This replaces the site's `WAKATIME_API_KEY` setting.
 3. Redeploy and open `/stats/`. The WakaTime card reads the last seven days through the site's `/api/wakatime` route.
+
+## Editing JavaScript
+
+- [Terminal](assets/js/terminal/) contains prompt output, filesystem commands, site commands, and simulated system commands.
+- [Desktop](assets/js/desktop/) contains window controls, drag and resize behavior, the music player, viewers, and workspace menus.
+- [Stats](assets/js/stats/) separates service requests in `api/` from card and chart rendering in `views/`.
+
+Preview these browser modules over HTTP with `python -m http.server 8000` or `vercel dev`.

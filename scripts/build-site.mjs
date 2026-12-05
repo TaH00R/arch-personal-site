@@ -25,7 +25,7 @@ const appScripts = [
   { name: "app" },
   { name: "filesystem" },
   { name: "terminal", module: true },
-  { name: "desktop" },
+  { name: "desktop", module: true },
 ];
 
 // Keep old heading links and allow posts to name a stable anchor when needed.
