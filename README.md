@@ -45,3 +45,9 @@ Run `npm run check:site` to verify the generated files are current. For a local 
 For media under `assets/`, use paths like `../../assets/images/photo.jpg` from a post. Use `## A heading {#stable-anchor}` to keep a heading link stable. Put a filename after a code fence language, as in `go main.go`, to label the code block. The existing posts show how to embed video and override the listing title, description, or tags when needed.
 
 Keep a post's filename when editing it if you want its URL to stay the same. To remove a post, delete its Markdown file and rebuild. Rebuild after changing the site name, copyright year, or GitHub link so those values are reflected in the generated blog pages.
+
+## WakaTime stats
+
+1. Sign in and generate a [personal WakaTime OAuth token](https://wakatime.com/oauth). If you use an OAuth app instead, request the `read_summaries` scope.
+2. Store the token as `WAKATIME_ACCESS_TOKEN` in the server's environment variables. Use the Vercel project settings for a hosted deployment or `.env.local` with `vercel dev` for local testing. This replaces the site's `WAKATIME_API_KEY` setting.
+3. Redeploy and open `/stats/`. The WakaTime card reads the last seven days through the site's `/api/wakatime` route.

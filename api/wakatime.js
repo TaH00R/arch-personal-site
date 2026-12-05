@@ -1,4 +1,4 @@
-const WAKATIME_API = "https://wakatime.com/api/v1/users/current/summaries";
+const WAKATIME_API = "https://api.wakatime.com/api/v1/users/current/summaries";
 
 function formatDuration(seconds) {
   const totalMinutes = Math.floor((Number(seconds) || 0) / 60);
@@ -10,38 +10,30 @@ function formatDuration(seconds) {
   return `${hours}h ${minutes}m`;
 }
 
-function dateOnly(date) {
-  return date.toISOString().slice(0, 10);
-}
-
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ ok: false, error: "Method not allowed." });
   }
 
-  const apiKey = process.env.WAKATIME_API_KEY;
-  if (!apiKey) {
+  const accessToken = process.env.WAKATIME_ACCESS_TOKEN?.trim();
+  if (!accessToken) {
     return res.status(503).json({
       ok: false,
-      error: "WakaTime is not configured yet. Add WAKATIME_API_KEY to the deployment environment.",
+      error: "WakaTime is not configured yet. Set WAKATIME_ACCESS_TOKEN in the deployment environment.",
     });
   }
 
-  const today = new Date();
-  const start = new Date(today);
-  start.setUTCDate(start.getUTCDate() - 6);
-
   const url = new URL(WAKATIME_API);
-  url.searchParams.set("start", dateOnly(start));
-  url.searchParams.set("end", dateOnly(today));
+  url.searchParams.set("range", "Last 7 Days");
 
   try {
     const response = await fetch(url, {
       headers: {
         Accept: "application/json",
-        Authorization: `Basic ${Buffer.from(`${apiKey}:`).toString("base64")}`,
+        Authorization: `Bearer ${accessToken}`,
       },
+      redirect: "error",
       signal: AbortSignal.timeout(10000),
     });
 
@@ -50,28 +42,26 @@ module.exports = async function handler(req, res) {
       return res.status(status).json({
         ok: false,
         error: response.status === 401 || response.status === 403
-          ? "WakaTime rejected the API key."
+          ? "WakaTime rejected the OAuth token. Check that it is valid and has the read_summaries scope."
           : "WakaTime API request failed.",
       });
     }
 
     const payload = await response.json();
-    const summaries = Array.isArray(payload.data) ? payload.data : [];
-    const grandTotal = summaries.reduce((total, day) => {
-      const value = Number(day.grand_total?.total_seconds) || 0;
-      return {
-        seconds: total.seconds + value,
-        text: "",
-      };
-    }, { seconds: 0, text: "" });
+    if (!Array.isArray(payload?.data)) {
+      return res.status(502).json({
+        ok: false,
+        error: "WakaTime returned an unexpected summaries response.",
+      });
+    }
 
-    grandTotal.text = formatDuration(grandTotal.seconds);
-
+    const summaries = payload.data;
     const days = summaries.map((day) => ({
       date: day.range?.date || "",
       seconds: Number(day.grand_total?.total_seconds) || 0,
       text: day.grand_total?.text || formatDuration(day.grand_total?.total_seconds),
     }));
+    const totalSeconds = days.reduce((total, day) => total + day.seconds, 0);
 
     const languageTotals = new Map();
     const projectTotals = new Map();
@@ -88,7 +78,6 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    const totalSeconds = grandTotal.seconds;
     const languages = [...languageTotals.entries()]
       .map(([name, seconds]) => ({
         name,
@@ -110,7 +99,7 @@ module.exports = async function handler(req, res) {
     res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
     return res.status(200).json({
         ok: true,
-        total: grandTotal,
+        total: { seconds: totalSeconds, text: formatDuration(totalSeconds) },
         days,
         languages,
         projects,
