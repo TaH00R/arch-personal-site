@@ -21,7 +21,12 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 const dataScripts = [
   "site", "projects", "skills", "socials", "about", "poetry", "stats", "blogs", "fortunes", "music",
 ];
-const appScripts = ["app", "filesystem", "terminal", "desktop"];
+const appScripts = [
+  { name: "app" },
+  { name: "filesystem" },
+  { name: "terminal", module: true },
+  { name: "desktop" },
+];
 
 // Keep old heading links and allow posts to name a stable anchor when needed.
 md.core.ruler.before("inline", "heading_ids", ({ tokens }) => {
@@ -99,8 +104,9 @@ function fill(template, values) {
   });
 }
 
-function script(src) {
-  return `  <script src="${src}"></script>\n`;
+function script(src, isModule = false) {
+  const type = isModule ? ' type="module"' : "";
+  return `  <script${type} src="${src}"></script>\n`;
 }
 
 function tagList(tags, className) {
@@ -148,14 +154,14 @@ const prompt = escape(`${site.name}@${site.hostname}`);
 function renderPage(main, post) {
   const prefix = post ? "../../" : "../";
   const siteScripts = dataScripts.map((name) => script(`${prefix}assets/data/${name}.js`))
-    .concat(appScripts.map((name) => script(`${prefix}assets/js/${name}.js`))).join("");
+    .concat(appScripts.map(({ name, module }) => script(`${prefix}assets/js/${name}.js`, module))).join("");
   const postScripts = post ? [
     `${prefix}assets/js/toc.js`,
     `${highlight}/highlight.min.js`,
     ...(post.highlightLanguages || []).map((language) => `${highlight}/languages/${language}.min.js`),
     "https://cdnjs.cloudflare.com/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js",
     `${prefix}assets/js/hljs-init.js`,
-  ].map(script).join("") : "";
+  ].map((src) => script(src)).join("") : "";
 
   return fill(page, {
     root: prefix,
