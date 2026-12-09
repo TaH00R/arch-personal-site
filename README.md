@@ -42,7 +42,9 @@ Add a project or track by copying an existing entry in its file. A track's `file
 
 Run `npm run check:site` to verify the generated files are current. For a local preview, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/blogs/`.
 
-For media under `assets/`, use paths like `../../assets/images/photo.jpg` from a post. Use `## A heading {#stable-anchor}` to keep a heading link stable. Put a filename after a code fence language, as in `go main.go`, to label the code block. The existing posts show how to embed video and override the listing title, description, or tags when needed.
+For a series, put the landing page in `content/blog/my-series/index.md` and chapters beside it, such as `chapter-one.md`. These generate `/blogs/my-series/` and `/blogs/my-series/chapter-one/`. Only the landing page appears in the blog listing. The same directory convention works for deeper sections. Use the full slug in terminal commands, such as `open my-series/chapter-one`.
+
+For media under `assets/`, use paths like `/assets/images/photo.jpg` at any article depth. Use `## A heading {#stable-anchor}` to keep a heading link stable. Put a filename after a code fence language, as in `go main.go`, to label the code block. The existing posts show how to embed video and override the listing title, description, or tags when needed.
 
 Keep a post's filename when editing it if you want its URL to stay the same. To remove a post, delete its Markdown file and rebuild. Rebuild after changing the site name, copyright year, or GitHub link so those values are reflected in the generated blog pages.
 

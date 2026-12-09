@@ -1,0 +1,44 @@
+.sg-chart,.sg-compress,.sg-video{border:1px solid var(--border,#45475a);background:var(--surface,#1a1b26);border-radius:12px;padding:clamp(.8rem,2vw,1.3rem);margin:1.25rem 0;min-width:0}.sg-chart h3{margin:0 0 .35rem;color:var(--lavender,#b4befe)}.sg-caption,.sg-video small{color:var(--subtext,#bac2de);font-size:.82rem;line-height:1.5}.sg-controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;margin:1rem 0}.sg-controls label,.sg-compress label{display:flex;flex-direction:column;gap:.25rem;font: .78rem 'JetBrains Mono',monospace;color:var(--subtext,#bac2de)}.sg-controls select,.sg-controls button,.sg-compress input,.sg-video button{background:var(--mantle,#181825);color:var(--text,#cdd6f4);border:1px solid var(--overlay,#6c7086);border-radius:6px;padding:.5rem;font:inherit;max-width:100%}.sg-controls button,.sg-video button{cursor:pointer;color:var(--lavender,#b4befe)}.sg-bar-row{margin:.7rem 0}.sg-bar-head{display:flex;justify-content:space-between;gap:.5rem;font: .83rem 'JetBrains Mono',monospace}.sg-bar-head strong{font-variant-numeric:tabular-nums;white-space:nowrap}.sg-track{height:15px;background:var(--border,#313244);border-radius:3px;overflow:hidden;margin-top:.4rem}.sg-fill{height:100%;background:#9399b2;border-radius:3px;transition:width .45s ease}.sg-fill.sg-highlight{background:#94e2d5}.sg-values{font-size:.85rem}.sg-values summary{cursor:pointer;color:var(--lavender,#b4befe)}.sg-video{aspect-ratio:16/9;display:grid;place-items:center;padding:0;overflow:hidden}.sg-video video{width:100%;height:auto;max-height:100%}.sg-video-placeholder{text-align:center;padding:1rem}.sg-video-placeholder strong{font:700 clamp(1rem,3vw,1.8rem) 'JetBrains Mono',monospace;color:#94e2d5}.sg-video-placeholder small{display:block;margin-top:.5rem}.sg-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}.sg-stats div{padding:1rem;border:1px solid var(--border,#45475a);border-radius:8px}.sg-stats strong{display:block;color:#94e2d5;font:700 clamp(1.1rem,3vw,1.8rem) 'JetBrains Mono',monospace}.sg-stats span{font-size:.8rem;color:var(--subtext,#bac2de)}.sg-chapters{display:grid;gap:.5rem;margin:1rem 0}.sg-chapters a{display:grid;grid-template-columns:4.5rem 1fr auto;gap:.6rem;align-items:center;padding:.85rem;border:1px solid var(--border,#45475a);border-radius:8px;text-decoration:none;color:var(--text,#cdd6f4)}.sg-chapters a span{color:var(--lavender,#b4befe);font:.8rem 'JetBrains Mono',monospace}.sg-chapters a:hover,.sg-chapters a:focus-visible{border-color:var(--lavender,#b4befe);background:var(--surface,#1a1b26)}.sg-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding:.8rem 0;border-block:1px solid var(--border,#45475a);font:.83rem 'JetBrains Mono',monospace;margin:1rem 0}.sg-compress input{width:100%;box-sizing:border-box}.sg-compress p{overflow-wrap:anywhere;font-family:'JetBrains Mono',monospace;font-size:.8rem}@media(prefers-reduced-motion:reduce){.sg-fill{transition:none}}@media(max-width:480px){.sg-chapters a{grid-template-columns:3.7rem 1fr auto;padding:.6rem}.sg-stats div{padding:.65rem}.sg-video-placeholder p{font-size:.8rem}}
+
+.sg-bm25{border:1px solid var(--border,#45475a);background:var(--surface,#1a1b26);border-radius:12px;padding:clamp(.8rem,2vw,1.3rem);margin:1.25rem 0}.sg-bm25 svg{display:block;width:100%;max-height:320px}.sg-bm25 input[type=range]{accent-color:#94e2d5;max-width:100%}.sg-bm25 p{font-size:.85rem}.sg-bm25 output{font-variant-numeric:tabular-nums}
+
+.sg-chart .sg-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+
+.sg-chart .sg-controls:empty {
+  display: none;
+}
+
+.sg-chart :is(select, button, summary) {
+  min-width: 0;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--overlay);
+  border-radius: 6px;
+  background: var(--mantle);
+  color: var(--text);
+  font: 500 .83rem/1.4 var(--mono);
+  cursor: pointer;
+}
+
+.sg-chart select {
+  width: 100%;
+}
+
+.sg-chart summary {
+  width: fit-content;
+  max-width: 100%;
+  align-content: center;
+}
+
+.sg-chart :is(button, summary) {
+  color: var(--lavender);
+}
+
+.sg-chart :is(select, button, summary):is(:hover, :focus-visible),
+.sg-chart details[open] > summary {
+  background: var(--surface0);
+  border-color: var(--lavender);
+}

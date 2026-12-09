@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rmdir, unlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
@@ -49,11 +49,19 @@ md.renderer.rules.fence = (tokens, index) => {
   return `<pre${preAttrs}><code${codeAttrs}>${escape(content.replace(/\n$/, ""))}</code></pre>\n`;
 };
 
+async function* walkFiles(base, prefix = "") {
+  for (const entry of await readdir(join(base, prefix), { withFileTypes: true })) {
+    const file = prefix + entry.name;
+    if (entry.isDirectory()) yield* walkFiles(base, file + "/");
+    else if (entry.isFile()) yield file;
+  }
+}
+
 async function readPost(file) {
-  const slug = file.slice(0, -3);
+  const slug = file.slice(0, -3).replace(/\/index$/, "");
   const source = (await readFile(join(postsDir, file), "utf8")).replace(/\r\n/g, "\n");
   const frontmatter = source.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !frontmatter) {
+  if (!slug.split("/").every((part) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part)) || !frontmatter) {
     throw new Error(`${file}: use a lowercase hyphenated filename and YAML front matter.`);
   }
 
@@ -137,22 +145,28 @@ async function readExisting(path) {
   }
 }
 
-const [files, directories, page, index, article] = await Promise.all([
-  readdir(postsDir, { withFileTypes: true }),
-  readdir(blogDir, { withFileTypes: true }),
+const [domain, page, index, article] = await Promise.all([
+  readFile(join(root, "CNAME"), "utf8"),
   ...["blog-page", "blog-index", "blog-post"].map((name) =>
     readFile(join(root, "scripts", "templates", `${name}.html`), "utf8")
       .then((source) => source.replace(/\r\n/g, "\n")),
   ),
 ]);
-const posts = await Promise.all(files.filter((file) =>
-  file.isFile() && file.name.endsWith(".md"),
-).map((file) => readPost(file.name)));
+const posts = [];
+const sources = new Map();
+for await (const file of walkFiles(postsDir)) {
+  if (!file.endsWith(".md")) continue;
+  const post = await readPost(file);
+  if (sources.has(post.slug)) throw new Error(`${file} and ${sources.get(post.slug)} share a route.`);
+  sources.set(post.slug, file);
+  posts.push(post);
+}
 posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
 const prompt = escape(`${site.name}@${site.hostname}`);
 function renderPage(main, post) {
-  const prefix = post ? "../../" : "../";
+  const blogHome = post ? "../".repeat(post.slug.split("/").length) : "";
+  const prefix = blogHome + "../";
   const siteScripts = dataScripts.map((name) => script(`${prefix}assets/data/${name}.js`))
     .concat(appScripts.map(({ name, module }) => script(`${prefix}assets/js/${name}.js`, module))).join("");
   const postScripts = post ? [
@@ -165,7 +179,8 @@ function renderPage(main, post) {
 
   return fill(page, {
     root: prefix,
-    blogHome: post ? "../" : "",
+    blogHome,
+    canonical: escape(`https://${domain.trim()}/blogs/${post ? post.slug + "/" : ""}`),
     siteName: escape(site.name),
     copyrightYear: escape(site.copyrightYear),
     githubUrl: escape(socials.find(({ name }) => name === "github").url),
@@ -173,18 +188,19 @@ function renderPage(main, post) {
     description: post ? `  <meta name="description" content="${escape(post.description)}" />\n` : "",
     cwd: post ? `~/blog/${post.slug}` : "~/blog",
     postStyles: post ? `  <link rel="stylesheet" href="${prefix}assets/css/blog.css" />\n` +
-      `  <link rel="stylesheet" href="${highlight}/styles/base16/catppuccin-mocha.min.css" />\n` : "",
+      '  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />\n' : "",
     main: main.trimEnd(),
     siteScripts,
     postScripts,
   });
 }
 
+const listedPosts = posts.filter((post) => !post.slug.includes("/") && post.seriesChapter !== true);
 const output = new Map();
 output.set(join(blogDir, "index.html"), renderPage(fill(index, {
   prompt,
-  count: posts.length,
-  rows: posts.map(listingRow).join("\n\n"),
+  count: listedPosts.length,
+  rows: listedPosts.map(listingRow).join("\n\n"),
 })));
 
 for (const post of posts) {
@@ -219,13 +235,21 @@ for (const [path, content] of output) {
     await writeFile(path, content, "utf8");
   }
 }
-for (const entry of directories.filter((entry) => entry.isDirectory())) {
-  const path = join(blogDir, entry.name, "index.html");
+const staleDirs = new Set();
+for await (const file of walkFiles(blogDir)) {
+  if (!file.endsWith("/index.html")) continue;
+  const path = join(blogDir, file);
   if (output.has(path)) continue;
   const content = await readExisting(path);
   if (!content?.startsWith(`<!DOCTYPE html>\n${generated}\n`)) continue;
   if (check) outOfDate.push(path);
-  else await unlink(path);
+  else {
+    await unlink(path);
+    for (let dir = dirname(path); dir !== blogDir; dir = dirname(dir)) staleDirs.add(dir);
+  }
+}
+for (const dir of [...staleDirs].sort((a, b) => b.length - a.length)) {
+  if (!(await readdir(dir)).length) await rmdir(dir);
 }
 
 if (outOfDate.length) {
