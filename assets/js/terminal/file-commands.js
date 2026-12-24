@@ -35,7 +35,7 @@ function createFileCommands({ print, printRichLine, syncPrompt, siteCommands, ru
     }
     if (kind === "readme") {
       print(USER + "'s home directory.", "accent");
-      print("try `ls`, `cd`, `projects`, `skills`, `socials`, or `cat about.md`.");
+      print("try `ls`, `cd`, `projects`, `skills`, `experience`, `socials`, or `cat about.md`.");
       return;
     }
     print("welcome. this is " + USER + "'s little corner of the web.", "accent");
@@ -73,6 +73,7 @@ function createFileCommands({ print, printRichLine, syncPrompt, siteCommands, ru
       const plain = t.replace(/^~\//, "").replace(/\/$/, "");
       if (plain === "projects") return siteCommands.projects();
       if (plain === "skills") return siteCommands.skills();
+      if (plain === "experience") return siteCommands.experience();
       if (plain === "poetry") return siteCommands.poetry();
       if (plain === "stats") return siteCommands.stats();
       if (plain === "socials") return siteCommands.socials();
@@ -131,6 +132,7 @@ function createFileCommands({ print, printRichLine, syncPrompt, siteCommands, ru
       const plain = t.replace(/^~\//, "").replace(/\/$/, "");
       if (plain === "projects") return siteCommands.projects();
       if (plain === "skills") return siteCommands.skills();
+      if (plain === "experience") return siteCommands.experience();
       if (plain === "music") {
         print("opening ~/music ...", "ok");
         return openMusic();

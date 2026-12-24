@@ -9,14 +9,14 @@
 | Music playlist, audio previews, and artwork | [assets/data/music.js](assets/data/music.js) |
 | Projects | [assets/data/projects.js](assets/data/projects.js) |
 | Skills | [assets/data/skills.js](assets/data/skills.js) |
-| Short and full bios | [assets/data/about.js](assets/data/about.js) |
+| Short and full bios, experience, and education | [assets/data/about.js](assets/data/about.js) |
 | Poems | [assets/data/poetry.js](assets/data/poetry.js) |
 | Social links | [assets/data/socials.js](assets/data/socials.js) |
 | Stats account settings | [assets/data/stats.js](assets/data/stats.js) |
 | Home quote, system specs, and site identity | [assets/data/site.js](assets/data/site.js) |
 | Terminal fortunes | [assets/data/fortunes.js](assets/data/fortunes.js) |
 
-Add a project or track by copying an existing entry in its file. A track's `file` is the name shown in the terminal. Place the preview and artwork under `assets/audio/` and `assets/images/`, then set `src` and `art` to their paths from the site root.
+Add a project or track by copying an existing entry in its file. The desktop windows, the terminal, and the mobile page all read from these files, so a change shows up everywhere. A track's `file` is the name shown in the terminal. Place the preview and artwork under `assets/audio/` and `assets/images/`, then set `src` and `art` to their paths from the site root.
 
 ## Writing a blog post
 

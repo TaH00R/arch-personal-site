@@ -2,8 +2,8 @@
   window.TAHOOR_DATA = window.TAHOOR_DATA || {};
   window.TAHOOR_DATA.about = {
     short: [
-      "CS student at IIIT Guwahati.",
-      "building Flutter apps, Spring Boot backends and web projects.",
+      "computer science @ IIIT Guwahati, 2025 — 2029.",
+      "building YEET, a gameplay intelligence engine, plus search engines, network tools and other systems stuff.",
       "currently getting deeper into Linux, systems, cybersecurity and Go.",
       "Arch Linux + Hyprland + terminal enjoyer.",
     ],
@@ -16,4 +16,64 @@
       "the idea for this site is totally not original but i like it anyway.",
     ],
   };
+  window.TAHOOR_DATA.experience = [
+    {
+      name: "Programming Club Coordinator",
+      note: "Aug 2026 — Dec 2026",
+      description: "IIIT Guwahati",
+      points: [
+        { text: "took sessions on Python, Docker, Redis and PostgreSQL for juniors, with 100+ listeners" },
+        { text: "guided juniors and helped them get started with programming" },
+        {
+          text: "created the Technical Board's GitHub organization",
+          links: [{ label: "github", url: "https://github.com/TechnicalBoard-IIITG" }],
+        },
+        {
+          text: "built IIITG Index, a webring for IIITG students",
+          links: [{ label: "website", url: "https://iiitg-index.vercel.app/" }],
+        },
+        {
+          text: "built IIITG Solve, a daily problem and contest platform (in development)",
+          links: [{ label: "github", url: "https://github.com/TechnicalBoard-IIITG/IIITG_Solve" }],
+        },
+        {
+          text: "created a hands-on JavaScript and React curriculum for beginners",
+          links: [{ label: "github", url: "https://github.com/TechnicalBoard-IIITG/js-react-curriculum" }],
+        },
+        {
+          text: "tech head for Yuvaan, the cultural fest. mentored 7 juniors to build its website",
+          links: [
+            { label: "website", url: "https://yuvaan.org.in" },
+            { label: "github", url: "https://github.com/TechnicalBoard-IIITG/yuvaan_2k27" },
+          ],
+        },
+        { text: "core member of the technical team for Entropy, the technical fest" },
+      ],
+    },
+    {
+      name: "Mavericks, the AI/ML Club Coordinator",
+      note: "Jan 2026 — May 2026",
+      description: "IIIT Guwahati",
+      points: [{ text: "organized technical events, mentored juniors and helped grow the developer community" }],
+    },
+    {
+      name: "Open Source Contributor",
+      note: "2025 — present",
+      description: "various projects",
+      points: [
+        {
+          text: "bug fixes, documentation improvements and feature implementations",
+          links: [
+            { label: "merged PRs", url: "https://github.com/search?q=author%3ATaH00R+is%3Apr+is%3Amerged+-user%3ATaH00R&type=pullrequests" },
+          ],
+        },
+      ],
+    },
+    {
+      name: "B.Tech in Computer Science",
+      note: "2025 — 2029",
+      description: "IIIT Guwahati",
+      points: [{ text: "coursework focused on algorithms, software engineering and systems" }],
+    },
+  ];
 })();

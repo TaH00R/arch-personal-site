@@ -12,6 +12,10 @@ const DOCS = {
     heading: "# a collection of my skills",
     items: DATA.skills || [],
   },
+  "experience.md": {
+    heading: "# journey so far",
+    items: DATA.experience || [],
+  },
 };
 const DOC_SVG =
   '<svg viewBox="0 0 48 48" aria-hidden="true">' +
@@ -99,19 +103,6 @@ function openDoc(name) {
     focusWin(w);
     return;
   }
-  const rows = doc.items
-    .map(
-      (item) =>
-        '<li class="row"><span class="dot" aria-hidden="true"></span><div>' +
-        '<div class="row-title">' +
-        (item.name || "") +
-        "</div>" +
-        '<div class="row-sub">' +
-        (item.description || "") +
-        "</div>" +
-        "</div></li>",
-    )
-    .join("");
   const el = document.createElement("section");
   el.className = "window docviewer";
   el.innerHTML =
@@ -121,11 +112,10 @@ function openDoc(name) {
     "</span><span></span></div>" +
     '<div class="term-body doc-body"><div class="doc-h">' +
     doc.heading +
-    '</div><ul class="rows">' +
-    rows +
-    "</ul></div>";
+    '</div><ul class="rows"></ul></div>';
+  window.renderRows(el.querySelector(".rows"), doc.items);
   surface.appendChild(el);
-  const off = name === "skills.md" ? 40 : 0;
+  const off = Object.keys(DOCS).indexOf(name) * 40;
   const w = { id: id, el, kind: "doc", title: "kate — " + name, min: false, max: false };
   w.geomKey = "win." + id;
   placeOnSurface(el, storage.get("win." + id, null), () => ({
@@ -166,7 +156,9 @@ function openSocials() {
     (s) =>
       '<a class="soc-item" href="' +
       s.url +
-      '" target="_blank" rel="noopener"><span class="soc-ic"><i class="fa-brands ' +
+      '" target="_blank" rel="noopener"><span class="soc-ic"><i class="' +
+      (s.iconStyle || "fa-brands") +
+      " " +
       s.icon +
       '"></i></span><span class="soc-label">' +
       s.name +

@@ -508,6 +508,20 @@ body {
   font-size: .9rem;
 }
 
+.row-title a { color: inherit; text-decoration: underline; text-decoration-color: var(--overlay); text-underline-offset: 3px; }
+.row-title a:hover { color: var(--lavender); text-decoration-color: currentColor; }
+.row-note { color: var(--yellow); font-size: .78rem; font-weight: 400; }
+.row-metrics { color: var(--subtext); font-size: .85rem; }
+.row-tech { color: var(--blue); font-size: .8rem; }
+.row-link { color: var(--lavender); font-size: .82rem; text-decoration: underline; text-underline-offset: 2px; }
+.row-points {
+  margin: .3rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--overlay);
+  font-size: .86rem;
+}
+.row-points li { margin-bottom: .2rem; }
+
 /* ============================================================
    ls -l listing (blog index)
    ============================================================ */
@@ -1379,9 +1393,16 @@ body {
     cursor: default;
   }
 
-  .fetch-block,
-  .cmd {
-    display: none;
+  /* 16px stops iOS from zooming in when the prompt is focused */
+  .cmd-input {
+    font-size: 16px;
+  }
+
+  #projects,
+  #skills,
+  #experience,
+  #music {
+    scroll-margin-top: 7.5rem;
   }
 
   .home-mobile {
@@ -1460,10 +1481,50 @@ body {
     margin: 1.2rem 0 .8rem;
   }
 
-  .player {
-    width: auto !important;
-    margin-top: 1rem;
+  /* the player docks to the bottom so it stays in reach of the track grid */
+  .window.player {
+    position: fixed !important;
+    left: .6rem !important;
+    right: .6rem;
+    top: auto !important;
+    bottom: calc(.6rem + env(safe-area-inset-bottom));
+    z-index: 60;
+    max-width: 560px;
+    margin: 0 auto;
   }
+
+  .has-player { padding-bottom: 11rem; }
+
+  .player .dot-yellow,
+  .player .dot-green { display: none; }
+
+  /* a finger-sized hit area around the close dot */
+  .player .dot-red { position: relative; }
+  .player .dot-red::after { content: ""; position: absolute; inset: -14px; }
+
+  .player .pl-body {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    column-gap: .75rem;
+    row-gap: 0;
+    padding: .6rem .75rem;
+  }
+
+  .player .pl-art { grid-row: 1 / 3; width: 52px; }
+  .player .pl-title,
+  .player .pl-artist {
+    grid-column: 2;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .player .pl-metaline { display: none; }
+  .player .pl-controls { grid-column: 3; grid-row: 1 / 3; gap: .5rem; margin: 0; }
+  .player .pl-prev, .player .pl-next { min-width: 36px; min-height: 44px; }
+  .player .pl-seek, .player .pl-times { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

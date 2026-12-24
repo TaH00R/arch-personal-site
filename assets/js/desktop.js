@@ -1,4 +1,4 @@
-import { getSurface, HOME, storage, isMobile } from "./desktop/environment.js";
+import { getSurface, HOME, storage, isMobile, ROOT } from "./desktop/environment.js";
 import {
   openMusicFolder,
   TRACKS,
@@ -22,9 +22,22 @@ import {
 import { startWindowManager, terminalIcon, windows } from "./desktop/windows.js";
 import { initReorder, initContextMenu, initLauncher } from "./desktop/workspace.js";
 
+// Phones have no windows, so apps open as sections of the home page.
+function openMobileSection(id) {
+  const section = document.getElementById(id);
+  if (section) section.scrollIntoView({ behavior: "smooth" });
+  else window.location.href = (ROOT || "./") + "#" + id;
+}
 function sidhOpen(name) {
   if (!name || !getSurface()) return false;
   const n = name.replace(/\/$/, "");
+  if (isMobile()) {
+    const id = n.replace(/\.md$/, "");
+    if (n === "music" || n === "socials" || DOCS[n]) {
+      openMobileSection(id);
+      return true;
+    }
+  }
   if (n === "music") {
     openMusicFolder();
     return true;
@@ -58,6 +71,7 @@ function initDesktop() {
       terminalIcon(layer);
       musicFolderIcon(layer);
       socialsIcon(layer);
+      docIcon(layer, "experience.md", 0.9, 0.33);
       docIcon(layer, "projects.md", 0.9, 0.48);
       docIcon(layer, "skills.md", 0.9, 0.63);
       PHOTOS.forEach((p) => makeIcon(layer, p));
@@ -68,7 +82,10 @@ function initDesktop() {
     });
   }
 }
-window.addEventListener("sidh-open-music", openMusicFolder);
+window.addEventListener("sidh-open-music", () => {
+  if (isMobile()) openMobileSection("music");
+  else openMusicFolder();
+});
 window.addEventListener("beforeunload", () => {
   if (windows.player) savePlayer(windows.player);
 });
@@ -81,5 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initLauncher();
   }
   initMusicMobile();
+  // The music section is added by script, after the browser has looked for the hash.
+  if (isMobile() && window.location.hash === "#music") openMobileSection("music");
   restorePlayer();
 });

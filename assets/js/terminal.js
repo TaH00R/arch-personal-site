@@ -34,6 +34,7 @@ const COMMANDS = [
   "xdg-open",
   "projects",
   "skills",
+  "experience",
   "poetry",
   "stats",
   "socials",
@@ -102,7 +103,8 @@ function initShell() {
     help() {
       print("commands:", "accent");
       print("  ls · cd · cat · tree · head · tail · grep · find · wc · du · file · stat");
-      print("  pwd · open <name> · xdg-open <file> · projects · skills · socials");
+      print("  pwd · open <name> · xdg-open <file> · projects · skills");
+      print("  experience · poetry · stats · socials");
       print("  neofetch · whoami · uptime · uname · hostname · id · free · df · ps");
       print("  lscpu · lsblk · ip · env · which · date · cal · history · ping <host>");
       print("  pacman · sudo · cowsay · fortune · adb · curl · ssh");

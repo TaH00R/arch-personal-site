@@ -115,15 +115,23 @@
   projects.forEach((p) => {
     const slug = String(p.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tech = Array.isArray(p.tech) && p.tech.length ? p.tech.join(", ") : "";
-    const link = p.url ? "\n\nRepository: " + p.url : "";
+    const metrics = p.metrics ? "\n\n" + p.metrics : "";
+    const link = (p.url ? "\n\nRepository: " + p.url : "") +
+      [p.live, p.video].filter(Boolean).map((l) => "\n" + l.label + ": " + l.url).join("");
     addFile(
       HOMEP + "/projects/" + slug + ".md",
-      "# " + p.name + "\n\n" + p.description + (tech ? "\n\ntech: " + tech : "") + link + "\n"
+      "# " + p.name + "\n\n" + p.description + metrics + (tech ? "\n\ntech: " + tech : "") + link + "\n"
     );
   });
 
   addDir(HOMEP + "/skills", { run: "skills" });
   addFile(HOMEP + "/skills/README.md", "# a collection of my skills\n\n" + skills.map((s) => s.name).join("\n") + "\n");
+
+  addDir(HOMEP + "/experience", { run: "experience" });
+  addFile(
+    HOMEP + "/experience/README.md",
+    "# journey so far\n\n" + (DATA.experience || []).map((e) => e.name + " (" + e.note + ")").join("\n") + "\n"
+  );
 
   addDir(HOMEP + "/poetry", { run: "poetry" });
   if (poetry.length) {

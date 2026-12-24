@@ -82,14 +82,17 @@
           <div class="prompt"><span class="p-loc">TaHooR@arch</span> <span class="p-path">~</span> <span class="p-sym">$</span> <span class="p-cmd">cat <span class="arg">about.md</span></span></div>
           <div data-content="about-short"></div>
 
-          <div class="prompt"><span class="p-loc">TaHooR@arch</span> <span class="p-path">~</span> <span class="p-sym">$</span> <span class="p-cmd">ls <span class="arg">~/projects</span></span></div>
+          <div class="prompt" id="projects"><span class="p-loc">TaHooR@arch</span> <span class="p-path">~</span> <span class="p-sym">$</span> <span class="p-cmd">ls <span class="arg">~/projects</span></span></div>
           <ul class="rows" data-content="projects"></ul>
 
-          <div class="prompt"><span class="p-loc">TaHooR@arch</span> <span class="p-path">~</span> <span class="p-sym">$</span> <span class="p-cmd">ls <span class="arg">~/skills</span></span></div>
+          <div class="prompt" id="skills"><span class="p-loc">TaHooR@arch</span> <span class="p-path">~</span> <span class="p-sym">$</span> <span class="p-cmd">ls <span class="arg">~/skills</span></span></div>
           <ul class="rows" data-content="skills"></ul>
 
+          <div class="prompt" id="experience"><span class="p-loc">TaHooR@arch</span> <span class="p-path">~</span> <span class="p-sym">$</span> <span class="p-cmd">ls <span class="arg">~/experience</span></span></div>
+          <ul class="rows" data-content="experience"></ul>
+
           <div class="prompt"><span class="p-loc">TaHooR@arch</span> <span class="p-path">~</span> <span class="p-sym">$</span> <span class="p-cmd">ls <span class="arg">~/</span></span></div>
-          <p class="out">projects · skills · poetry · stats · music · blog · socials</p>
+          <p class="out"><a href="#projects">projects</a> · <a href="#skills">skills</a> · <a href="#experience">experience</a> · <a href="blogs/">blog</a> · <a href="poetry/">poetry</a> · <a href="stats/">stats</a> · <a href="#music">music</a> · <a href="#socials">socials</a></p>
         </div>
 
         <div class="cmd">
@@ -100,14 +103,14 @@
             <span class="p-sym">$</span>
             <input class="cmd-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="terminal command input" />
           </div>
-          <div class="cmd-hint">type <kbd>help</kbd> to look around. try <kbd>ls</kbd>, <kbd>projects</kbd>, <kbd>poetry</kbd>, <kbd>stats</kbd>, <kbd>cat about.md</kbd>.</div>
+          <div class="cmd-hint">type <kbd>help</kbd> to look around. try <kbd>ls</kbd>, <kbd>projects</kbd>, <kbd>experience</kbd>, <kbd>poetry</kbd>, <kbd>stats</kbd>, <kbd>cat about.md</kbd>.</div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer footer-mobile">
-    <div class="footer-socials" data-content="socials"></div>
+    <div class="footer-socials" id="socials" data-content="socials"></div>
     <p>&copy; <span data-site="copyrightYear">2026</span> &middot; <a data-site-owner href="https://github.com/TaH00R" target="_blank" rel="noopener">TaHooR</a> &middot; powered by <a href="https://www.catppuccin.com/" target="_blank" rel="noopener">catppuccin</a></p>
 
   </footer>

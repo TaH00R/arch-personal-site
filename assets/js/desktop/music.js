@@ -155,12 +155,14 @@ function buildPlayer() {
     wireControls(w);
     addTaskItem(w);
   } else {
+    document.body.classList.add("has-player");
     const red = el.querySelector(".dot-red");
     if (red)
       red.addEventListener("click", () => {
         w.audio.pause();
         el.remove();
         delete windows.player;
+        document.body.classList.remove("has-player");
         w.onClose();
       });
   }
@@ -262,6 +264,7 @@ function initMusicMobile() {
   if (!main) return;
   const sec = document.createElement("section");
   sec.className = "mobile-music";
+  sec.id = "music";
   sec.innerHTML = '<h2>~/music</h2><div class="fm-grid"></div>';
   main.appendChild(sec);
   buildGrid(sec.querySelector(".fm-grid"));

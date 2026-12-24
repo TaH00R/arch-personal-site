@@ -3,6 +3,19 @@
 
   const DATA = window.TAHOOR_DATA || {};
 
+  function appendLinks(parent, links) {
+    links.forEach((link) => {
+      const a = document.createElement("a");
+      a.className = "row-link";
+      a.href = link.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = link.label;
+      parent.append(" ", a);
+    });
+  }
+
+  // Used by the mobile page and the desktop document windows.
   function renderRows(container, items) {
     if (!container) return;
     container.innerHTML = "";
@@ -10,15 +23,55 @@
     (items || []).forEach((item) => {
       const li = document.createElement("li");
       li.className = "row";
-      li.innerHTML =
-        '<span class="dot" aria-hidden="true"></span>' +
-        '<div><div class="row-title"></div><div class="row-sub"></div></div>';
+      li.innerHTML = '<span class="dot" aria-hidden="true"></span><div></div>';
+      const body = li.lastChild;
 
-      li.querySelector(".row-title").textContent = item.name || "";
-      li.querySelector(".row-sub").textContent = item.description || "";
+      const addLine = (className, text) => {
+        const line = document.createElement("div");
+        line.className = className;
+        line.textContent = text;
+        body.appendChild(line);
+        return line;
+      };
+
+      const title = addLine("row-title", item.url ? "" : item.name || "");
+      if (item.url) {
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = item.name;
+        title.appendChild(a);
+      }
+      if (item.note) {
+        const note = document.createElement("span");
+        note.className = "row-note";
+        note.textContent = item.note;
+        title.append(" ", note);
+      }
+
+      addLine("row-sub", item.description || "");
+      if (item.metrics) addLine("row-metrics", item.metrics);
+      if (item.tech?.length) addLine("row-tech", item.tech.join(" · "));
+
+      if (item.points?.length) {
+        const list = document.createElement("ul");
+        list.className = "row-points";
+        item.points.forEach((point) => {
+          const entry = document.createElement("li");
+          entry.textContent = point.text;
+          appendLinks(entry, point.links || []);
+          list.appendChild(entry);
+        });
+        body.appendChild(list);
+      }
+
+      const extra = [item.live, item.video].filter(Boolean);
+      if (extra.length) appendLinks(addLine("row-links", ""), extra);
       container.appendChild(li);
     });
   }
+  window.renderRows = renderRows;
 
   function renderSocials(container) {
     if (!container) return;
@@ -33,7 +86,7 @@
       a.setAttribute("aria-label", social.name);
 
       const icon = document.createElement("i");
-      icon.className = "fa-brands " + social.icon;
+      icon.className = (social.iconStyle || "fa-brands") + " " + social.icon;
       a.appendChild(icon);
       container.appendChild(a);
     });
@@ -94,6 +147,11 @@
     renderRows(
       document.querySelector('[data-content="skills"]'),
       DATA.skills
+    );
+
+    renderRows(
+      document.querySelector('[data-content="experience"]'),
+      DATA.experience
     );
 
     renderSocials(

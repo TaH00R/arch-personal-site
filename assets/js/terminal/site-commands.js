@@ -1,6 +1,6 @@
 import { goRoute, openMusic, BLOGS, HOMEP, DATA } from "./environment.js";
 import { resolvePath, node } from "./paths.js";
-import { PROJECTS, SKILLS, SOCIALS } from "./content.js";
+import { PROJECTS, SKILLS, EXPERIENCE, SOCIALS } from "./content.js";
 
 function createSiteCommands({ print, printRows, printLink }) {
   return {
@@ -41,6 +41,9 @@ function createSiteCommands({ print, printRows, printLink }) {
     },
     skills() {
       printRows(SKILLS);
+    },
+    experience() {
+      printRows(EXPERIENCE);
     },
     socials() {
       SOCIALS.forEach((s) => printLink(s.name, s.url));

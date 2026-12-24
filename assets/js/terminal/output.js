@@ -67,12 +67,19 @@ function createOutput(output, scroller) {
         a.textContent = title;
 
         frag.appendChild(a);
+        if (item.note) frag.append("  (" + item.note + ")");
         print(frag, "rtitle");
       } else {
-        print(title, "rtitle");
+        print(title + (item.note ? "  (" + item.note + ")" : ""), "rtitle");
       }
 
-      print(sub, "rsub");
+      const details = [sub, item.metrics, item.tech?.join(" · ")];
+      [item.live, item.video].forEach((link) => link && details.push(link.label + ": " + link.url));
+      (item.points || []).forEach((point) => {
+        const links = (point.links || []).map((link) => " " + link.url).join("");
+        details.push("- " + point.text + links);
+      });
+      printRichLine(details.filter(Boolean).join("\n"), "rsub");
     });
   }
 

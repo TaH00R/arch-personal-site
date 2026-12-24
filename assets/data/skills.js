@@ -2,36 +2,28 @@
   window.TAHOOR_DATA = window.TAHOOR_DATA || {};
   window.TAHOOR_DATA.skills = [
     {
-      name: "C / C++",
-      description: "DSA, systems programming and performance-focused work",
+      name: "languages",
+      description: "C · C++ · Go · Python · Java · TypeScript · JavaScript · Dart",
     },
     {
-      name: "Java",
-      description: "Spring Boot, REST APIs, JPA and backend services",
-    },
-    {
-      name: "Dart / Flutter",
-      description: "cross-platform apps, Firebase, Provider and custom UI",
-    },
-    {
-      name: "Python",
-      description: "automation, data work, ML experiments and scripting",
-    },
-    {
-      name: "TypeScript / JavaScript",
-      description: "React, Next.js, Node.js and web tooling",
+      name: "frameworks",
+      description: "Spring Boot · FastAPI · Flutter · Next.js · Node.js · Express · Three.js · React Three Fiber",
     },
     {
       name: "databases",
-      description: "PostgreSQL, MySQL and MongoDB",
+      description: "PostgreSQL · PostGIS · Redis · MongoDB · MySQL · SQLite · Firebase",
     },
     {
-      name: "Linux",
-      description: "Arch Linux, Hyprland, terminal tooling and system tinkering",
+      name: "ml / data",
+      description: "PyTorch · TensorFlow · OpenCV · NumPy · Pandas · Scikit-learn · Matplotlib",
     },
     {
-      name: "security",
-      description: "learning web security, vulnerability research and cybersec",
+      name: "tools",
+      description: "Git · GitHub · Linux · Docker · GitHub Actions · CUDA · VS Code · IntelliJ IDEA · PyCharm · Postman · uv",
+    },
+    {
+      name: "other",
+      description: "REST APIs · WebSockets · TCP/IP · JSON · HTML5 · CSS3 · Tailwind CSS",
     },
   ];
 })();

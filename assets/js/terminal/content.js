@@ -2,6 +2,7 @@ import { DATA } from "./environment.js";
 
 const PROJECTS = DATA.projects || [];
 const SKILLS = DATA.skills || [];
+const EXPERIENCE = DATA.experience || [];
 const SOCIALS = DATA.socials || [];
 const ABOUT = (DATA.about && DATA.about.short) || [];
 const FORTUNES = DATA.fortunes || [];
@@ -121,4 +122,4 @@ const LOGCAT = [
   ["dim", "^C"],
 ];
 
-export { TEASE, ABOUT, PROJECTS, SKILLS, SOCIALS, FORTUNES, LOGCAT };
+export { TEASE, ABOUT, PROJECTS, SKILLS, EXPERIENCE, SOCIALS, FORTUNES, LOGCAT };
