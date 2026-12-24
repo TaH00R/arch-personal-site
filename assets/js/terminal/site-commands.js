@@ -29,7 +29,7 @@ function createSiteCommands({ print, printRows, printLink }) {
     },
     "xdg-open"(arg) {
       if (!arg) return print("usage: xdg-open <file>", "dim");
-      if (window.sidhOpen && window.sidhOpen(arg)) {
+      if (window.tahoorOpen && window.tahoorOpen(arg)) {
         print("opening " + arg + " ...", "ok");
         return;
       }

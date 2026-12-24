@@ -63,45 +63,45 @@ const LOGCAT = [
   ["dim", "--------- beginning of main"],
   [
     "info",
-    "01-07 01:32:07.104  1337  1337 I ActivityManager: Start proc 4821:com.TaHooR.breathe/u0a221 for activity",
+    "01-07 01:32:07.104  1337  1337 I ActivityManager: Start proc 4821:com.TaHooR.packetlens/u0a221 for activity",
   ],
   [
     "dim",
     "01-07 01:32:07.221  4821  4821 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit",
   ],
   ["info", "01-07 01:32:07.336  4821  4821 I zygote64: Late-enabling -Xcheck:jni"],
-  ["dim", "01-07 01:32:07.512  4821  4838 D BreatheApp: fetching AQI for grid 32.7266,74.8570"],
+  ["dim", "01-07 01:32:07.512  4821  4838 D PacketLens: probing 12 hosts on wlan0"],
   [
     "info",
     "01-07 01:32:07.744  1201  1288 I ConnectivityService: NetworkAgentInfo [WIFI () - 121] validation passed",
   ],
   [
     "dim",
-    "01-07 01:32:07.901  4821  4838 D OkHttp: --> GET https://api.breathe.jk/v1/aqi?lat=32.72&lon=74.85",
+    "01-07 01:32:07.901  4821  4838 D OkHttp: --> GET https://example.com/v1/probe?host=gateway",
   ],
   ["info", "01-07 01:32:08.233  4821  4838 I OkHttp: <-- 200 OK (331ms)"],
   [
     "warn",
-    "01-07 01:32:08.410  4821  4821 W BreatheApp: sensor tile stale (last update 42m ago), falling back to satellite",
+    "01-07 01:32:08.410  4821  4821 W PacketLens: gateway probe stale (last reply 42s ago), falling back to dns",
   ],
   ["dim", "01-07 01:32:08.588  1337  1502 D SurfaceFlinger: duplicate frame, dropping"],
   [
     "info",
     "01-07 01:32:08.720  4821  4821 I Choreographer: Skipped 31 frames! The application may be doing too much work on its main thread.",
   ],
-  ["dim", "01-07 01:32:08.900  4821  4838 D Glide: loading marker icons into RecyclerView"],
+  ["dim", "01-07 01:32:08.900  4821  4838 D Glide: loading host icons into RecyclerView"],
   [
     "error",
     "01-07 01:32:09.140  4821  4838 E OkHttp: <-- HTTP FAILED: java.net.SocketTimeoutException: timeout",
   ],
-  ["warn", "01-07 01:32:09.155  4821  4838 W BreatheApp: retrying request (1/3)"],
+  ["warn", "01-07 01:32:09.155  4821  4838 W PacketLens: retrying request (1/3)"],
   ["info", "01-07 01:32:09.602  4821  4838 I OkHttp: <-- 200 OK (447ms)"],
   ["dim", "01-07 01:32:09.780  1201  1201 D WifiService: acquireWifiLockLocked: WifiLock{...}"],
   [
     "info",
-    "01-07 01:32:10.011  1337  1360 I ActivityManager: Displayed com.TaHooR.breathe/.MainActivity: +2s913ms",
+    "01-07 01:32:10.011  1337  1360 I ActivityManager: Displayed com.TaHooR.packetlens/.MainActivity: +2s913ms",
   ],
-  ["dim", "01-07 01:32:10.240  4821  4821 D BreatheApp: AQI = 168 (unhealthy) — updating widget"],
+  ["dim", "01-07 01:32:10.240  4821  4821 D PacketLens: packet loss = 16% (college wi-fi) — updating widget"],
   [
     "warn",
     "01-07 01:32:10.455  1088  1120 W SELinux: avc: denied { read } for scontext=u:r:untrusted_app",
@@ -109,16 +109,16 @@ const LOGCAT = [
   ["dim", "01-07 01:32:10.700  4821  4890 D dalvikvm: GC_FOR_ALLOC freed 2048K, 14% free"],
   [
     "info",
-    "01-07 01:32:11.020  4821  4821 I BreatheApp: notification posted: 'air quality is unhealthy'",
+    "01-07 01:32:11.020  4821  4821 I PacketLens: notification posted: 'the wi-fi is down again'",
   ],
   ["dim", "01-07 01:32:11.288  1337  1337 D PowerManagerService: lightsleep -> awake"],
   [
     "error",
     "01-07 01:32:11.503  2044  2044 E AudioFlinger: not enough memory for output buffer size=61440",
   ],
-  ["dim", "01-07 01:32:11.744  4821  4838 D BreatheApp: cached response for 15 min"],
+  ["dim", "01-07 01:32:11.744  4821  4838 D PacketLens: cached response for 15 min"],
   ["info", "01-07 01:32:12.100  1337  1502 I SurfaceFlinger: EventThread: 60.000 Hz"],
-  ["dim", "01-07 01:32:12.360  4821  4821 D BreatheApp: idle — releasing wakelock"],
+  ["dim", "01-07 01:32:12.360  4821  4821 D PacketLens: idle — releasing wakelock"],
   ["dim", "^C"],
 ];
 

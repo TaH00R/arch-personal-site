@@ -51,13 +51,13 @@ function initReorder() {
 }
 function tidyIcons() {
   Object.keys(localStorage).forEach((k) => {
-    if (k.indexOf("sidh.icon.") === 0) localStorage.removeItem(k);
+    if (k.indexOf("tahoor.icon.") === 0) localStorage.removeItem(k);
   });
   location.reload();
 }
 function resetLayout() {
   Object.keys(localStorage).forEach((k) => {
-    if (k.indexOf("sidh.") === 0) localStorage.removeItem(k);
+    if (k.indexOf("tahoor.") === 0) localStorage.removeItem(k);
   });
   location.reload();
 }

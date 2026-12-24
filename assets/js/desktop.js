@@ -28,7 +28,7 @@ function openMobileSection(id) {
   if (section) section.scrollIntoView({ behavior: "smooth" });
   else window.location.href = (ROOT || "./") + "#" + id;
 }
-function sidhOpen(name) {
+function openByName(name) {
   if (!name || !getSurface()) return false;
   const n = name.replace(/\/$/, "");
   if (isMobile()) {
@@ -62,7 +62,7 @@ function sidhOpen(name) {
   }
   return false;
 }
-window.sidhOpen = sidhOpen;
+window.tahoorOpen = openByName;
 function initDesktop() {
   if (!startWindowManager()) return;
   if (HOME) {
@@ -82,7 +82,7 @@ function initDesktop() {
     });
   }
 }
-window.addEventListener("sidh-open-music", () => {
+window.addEventListener("tahoor-open-music", () => {
   if (isMobile()) openMobileSection("music");
   else openMusicFolder();
 });

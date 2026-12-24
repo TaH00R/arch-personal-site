@@ -4,7 +4,7 @@
     short: [
       "computer science @ IIIT Guwahati, 2025 — 2029.",
       "building YEET, a gameplay intelligence engine, plus search engines, network tools and other systems stuff.",
-      "currently getting deeper into Linux, systems, cybersecurity and Go.",
+      "currently getting deeper into Rust, system design and operating systems.",
       "Arch Linux + Hyprland + terminal enjoyer.",
     ],
     long: [

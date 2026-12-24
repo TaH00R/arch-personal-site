@@ -9,7 +9,7 @@ const isMobile = () => window.matchMedia("(max-width: 760px), (pointer: coarse)"
 const storage = {
   get(k, d) {
     try {
-      const v = localStorage.getItem("sidh." + k);
+      const v = localStorage.getItem("tahoor." + k);
       return v === null ? d : JSON.parse(v);
     } catch (e) {
       return d;
@@ -17,7 +17,7 @@ const storage = {
   },
   set(k, v) {
     try {
-      localStorage.setItem("sidh." + k, JSON.stringify(v));
+      localStorage.setItem("tahoor." + k, JSON.stringify(v));
     } catch (e) {}
   },
 };

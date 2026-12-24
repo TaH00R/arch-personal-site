@@ -7,7 +7,7 @@ const ROUTE = {
   "~/poetry": "poetry/",
 };
 function openMusic() {
-  window.dispatchEvent(new CustomEvent("sidh-open-music"));
+  window.dispatchEvent(new CustomEvent("tahoor-open-music"));
 }
 const DATA = window.TAHOOR_DATA || {};
 const SITE = DATA.site || {};
