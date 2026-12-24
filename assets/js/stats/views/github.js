@@ -102,7 +102,7 @@ function renderGithub(data) {
               <span
                 class="stats-metric-value"
               >
-                ${formatNumber(data.publicRepos)}
+                ${data.publicRepos === null ? "—" : formatNumber(data.publicRepos)}
               </span>
 
             </div>
@@ -120,7 +120,7 @@ function renderGithub(data) {
               <span
                 class="stats-metric-value"
               >
-                ${formatNumber(data.followers)}
+                ${data.followers === null ? "—" : formatNumber(data.followers)}
               </span>
 
             </div>
@@ -138,7 +138,7 @@ function renderGithub(data) {
               <span
                 class="stats-metric-value"
               >
-                ${formatNumber(data.following)}
+                ${data.following === null ? "—" : formatNumber(data.following)}
               </span>
 
             </div>
@@ -219,11 +219,12 @@ function renderGithub(data) {
 
         `;
 
-  loadGithubExtras(data.username);
+  if (data.extras) renderGithubExtras(data.extras);
+  else loadGithubExtras(data.username);
 }
 /* =======================================================
          GITHUB REPOSITORIES + LANGUAGES
-         Uses only public GitHub API endpoints; no authentication.
+         Used only when /api/github is unavailable.
          ======================================================= */
 
 const GITHUB_EXTRA_CACHE_KEY = "tahoor-github-extra-v1";

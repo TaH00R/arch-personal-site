@@ -54,6 +54,10 @@ Keep a post's filename when editing it if you want its URL to stay the same. To 
 2. Store the token as `WAKATIME_ACCESS_TOKEN` in the server's environment variables. Use the Vercel project settings for a hosted deployment or `.env.local` with `vercel dev` for local testing. This replaces the site's `WAKATIME_API_KEY` setting.
 3. Redeploy and open `/stats/`. The WakaTime card reads the last seven days through the site's `/api/wakatime` route.
 
+## GitHub stats
+
+The GitHub card reads `/api/github`, which Vercel caches for an hour so visitors do not hit GitHub's limit of 60 anonymous requests an hour per IP. It works without setup. To raise the server's own limit, set `GITHUB_TOKEN` in the Vercel project settings to a fine-grained token with public read-only access.
+
 ## Editing JavaScript
 
 - [Terminal](assets/js/terminal/) contains prompt output, filesystem commands, site commands, and simulated system commands.

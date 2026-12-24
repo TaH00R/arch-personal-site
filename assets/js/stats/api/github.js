@@ -14,6 +14,22 @@ function normalizeGithubAvatar(profile, username) {
 
   return `https://github.com/` + `${encodeURIComponent(username)}.png?size=96`;
 }
+// Prefer this site's cached route, then ask GitHub from the browser.
+async function fetchProfile(username) {
+  try {
+    const { data } = await fetchJson(ENDPOINTS.githubServer(), {
+      cacheName: `github.server.${username}`,
+    });
+    if (data?.ok) return { profile: data.profile, extras: data.extras };
+  } catch {
+    // Fall through to the public API.
+  }
+
+  const { data } = await fetchJson(ENDPOINTS.githubUser(username), {
+    cacheName: `github.user.${username}`,
+  });
+  return { profile: data, extras: null };
+}
 // Fetch GitHub data.
 async function fetchGitHub() {
   const config = CONFIG.github || {};
@@ -31,20 +47,19 @@ async function fetchGitHub() {
 
   try {
     const [profileResult, contributionsResult] = await Promise.allSettled([
-      fetchJson(ENDPOINTS.githubUser(username), {
-        cacheName: `github.user.${username}`,
-      }),
+      fetchProfile(username),
 
       fetchJson(ENDPOINTS.githubContributions(username), {
         cacheName: `github.contributions.${username}`,
       }),
     ]);
 
-    if (profileResult.status !== "fulfilled") {
+    // Contributions come from another service, so show them without the profile if needed.
+    if (profileResult.status !== "fulfilled" && contributionsResult.status !== "fulfilled") {
       throw new Error(profileResult.reason?.message || "Unable to fetch GitHub profile.");
     }
 
-    const profile = profileResult.value.data;
+    const { profile, extras } = profileResult.value || { profile: null, extras: null };
 
     const contributions =
       contributionsResult.status === "fulfilled" ? contributionsResult.value.data : null;
@@ -60,23 +75,25 @@ async function fetchGitHub() {
       enabled: true,
       ok: true,
 
-      username: profile.login || username,
+      username: profile?.login || username,
 
-      name: profile.name || profile.login || username,
+      name: profile?.name || profile?.login || username,
 
       avatar: normalizeGithubAvatar(profile, username),
 
-      bio: profile.bio || "",
+      bio: profile?.bio || "",
 
-      profile: profile.html_url || config.profile || `https://github.com/${username}`,
+      profile: profile?.html_url || config.profile || `https://github.com/${username}`,
 
-      publicRepos: numberOrZero(profile.public_repos),
+      publicRepos: profile ? numberOrZero(profile.public_repos) : null,
 
-      followers: numberOrZero(profile.followers),
+      followers: profile ? numberOrZero(profile.followers) : null,
 
-      following: numberOrZero(profile.following),
+      following: profile ? numberOrZero(profile.following) : null,
 
-      publicGists: numberOrZero(profile.public_gists),
+      publicGists: profile ? numberOrZero(profile.public_gists) : null,
+
+      extras,
 
       contributions: {
         total: contributionTotal,

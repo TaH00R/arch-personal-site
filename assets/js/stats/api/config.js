@@ -2,7 +2,10 @@ const DATA = window.TAHOOR_DATA || {};
 const CONFIG = DATA.stats || {};
 // Public API endpoints.
 const ENDPOINTS = {
-  // GitHub profile.
+  // This site's cached GitHub route.
+  githubServer: () => "/api/github",
+
+  // GitHub profile, used when the route is unavailable.
   githubUser: (username) => `https://api.github.com/users/${encodeURIComponent(username)}`,
 
   // GitHub contribution calendar.
