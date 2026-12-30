@@ -5,7 +5,9 @@ const SITE = DATA.site || {};
 const USER = SITE.name || "TaHooR";
 const HOMEP = SITE.home || "/home/tahoor";
 const HOME = body.dataset.cwd === "~";
-const isMobile = () => window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+// Blog pages are plain documents, so they never get windows either.
+const READING = body.classList.contains("reading-page");
+const isMobile = () => READING || window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
 const storage = {
   get(k, d) {
     try {
@@ -23,7 +25,7 @@ const storage = {
 };
 let surface;
 function getSurface() {
-  if (!surface) surface = document.querySelector(".desktop-surface");
+  if (!surface) surface = document.querySelector(".desktop-surface, .reading");
   return surface;
 }
 

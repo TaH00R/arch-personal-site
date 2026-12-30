@@ -14,8 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />
 </head>
 
-<body data-cwd="~/blog/searchgo" data-root="../../">
-  <div class="wallpaper" aria-hidden="true"></div>
+<body class="reading-page" data-cwd="~/blog/searchgo" data-root="../../">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="panel">
@@ -47,30 +46,20 @@
     </div>
   </header>
 
-  <main id="main" class="desktop desktop-surface blog-page">
-    <section class="terminal window blog-terminal">
-      <div class="term-titlebar">
-        <span class="term-dots" aria-hidden="true">
-          <i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i>
-        </span>
-        <span class="term-title"><b>TaHooR@arch</b>: ~/blog/searchgo</span>
-        <span></span>
-      </div>
-
-      <div class="term-body">
-        <div class="blog-layout">
-          <article>
-            <header>
-              <h1>Build a Search Engine in 10 Days in GoLang</h1>
-              <div class="post-meta">
-                <span class="meta-item">09 Dec 2026</span>
-                <span class="meta-sep">·</span>
-                <span class="meta-item">SearchGO</span>
-              </div>
-              <div class="post-tags"><span class="tag">#Go</span>
+  <main id="main" class="reading">
+    <div class="blog-layout">
+      <article>
+        <header>
+          <h1>Build a Search Engine in 10 Days in GoLang</h1>
+          <div class="post-meta">
+            <span class="meta-item">09 Dec 2026</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-item">SearchGO</span>
+          </div>
+          <div class="post-tags"><span class="tag">#Go</span>
 <span class="tag">#Systems</span>
 <span class="tag">#Information Retrieval</span></div>
-            </header>
+        </header>
 
 <link rel="stylesheet" href="/assets/css/searchgo.css">
 <script defer src="/assets/js/searchgo-data.js"></script>
@@ -142,12 +131,10 @@ Query → analysis → planner → BM25 / top-k → HTTP / browser</code></pre>
 <div class="sg-chart" data-chart="scale"></div>
 <p>At a million documents, the recorded median round P99 stayed under 20 ms for all four tested modes at 12 clients, but not at 48. The full million-document differential correctness check is still outstanding. The chart is not a promise that every query will finish in 20 ms.</p>
 <p><a href="https://github.com/TaH00R/searchGO">Source code and engineering notes</a> · <a href="/blogs/searchgo/day-01/">Start Day 1</a></p>
-          </article>
+      </article>
 
-          <aside class="toc"></aside>
-        </div>
-      </div>
-    </section>
+      <aside class="toc"></aside>
+    </div>
   </main>
 
   <script src="../../assets/data/site.js"></script>

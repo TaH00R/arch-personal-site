@@ -1,376 +1,144 @@
 ---
-title: "I Built a Network Monitoring Platform Because College Wi-Fi Was Driving Me Insane"
+title: "PacketLens: Network Latency Monitoring and Anomaly Detection in Go"
 date: "2026-11-07"
 description: "I built PacketLens, a network observability platform in Go, to investigate unstable college Wi-Fi and understand what was happening beneath the connection."
 tags: ["Go", "Networking", "Observability", "Systems"]
 pageTitle: "PacketLens"
 categories: ["Systems", "Networking"]
-listingTitle: "Network Observation Tool"
 listingDescription: "Network observability and performance monitoring tool built in Go"
 listingTags: ["Go", "Networking", "Systems"]
-highlightLanguages: ["http"]
 ---
 
-I had a fairly simple problem: the college Wi-Fi was being weird. Sometimes everything worked perfectly. Other times, a request that normally took a few milliseconds would suddenly take hundreds of milliseconds. Pages would hang, connections would become sluggish, and everything would feel a little broken.
+My college Wi-Fi has two moods. In one, everything loads instantly. In the other, a request that took a few milliseconds a moment ago suddenly takes hundreds, pages hang, and then it all goes back to normal before you can prove anything.
 
-I wanted to understand what was actually happening instead of repeatedly blaming the Wi-Fi and moving on with my day. So I built **PacketLens**.
+"The Wi-Fi is bad" isn't something you can debug. So I built **PacketLens**, which checks the network over and over, writes down what it sees, and shows me when things went wrong.
 
-PacketLens is a network observability platform that continuously monitors network targets, collects latency measurements, tracks jitter, detects anomalies and presents everything through a real-time dashboard.
-
-<blockquote>
-  The original motivation was investigating unstable college Wi-Fi. The result was a
-  small network observability platform. Apparently, complaining about the internet can
-  turn into a software engineering project.
-</blockquote>
-
-## 01 · Why I Did This {#why}
-
-Most people notice network problems when something stops working. A website takes too long to load, a download slows down or a connection randomly drops. Usually, there is not much information available beyond the fact that the internet feels slow.
-
-I wanted something more useful. I wanted to continuously measure network performance and observe how it changes over time.
-
-Some questions I wanted to answer:
-
-- How long does establishing a TCP connection take?
-- How long does DNS resolution take?
-- How stable are these measurements?
-- Are latency spikes isolated or do multiple targets experience them simultaneously?
-- How frequently does the network become unstable, and how quickly does it recover?
-
-I also wanted to understand networking better instead of treating it as something that happens somewhere between my application and the server. That meant working with sockets, connection establishment, DNS resolution, concurrency, time-series data and statistical anomaly detection.
-
-## 02 · What Exactly Is PacketLens? {#what-is-packetlens}
-
-PacketLens is a network monitoring and observability platform. It continuously probes configured network targets, records measurements and exposes them through an analytics dashboard.
-
-**Backend:** Go handles probe scheduling, network measurements, statistics, persistence and the API.
-
-**Frontend:** Next.js and TypeScript power the dashboard, analytics, historical trends and live monitoring interface.
-
-**Storage:** SQLite stores measurements and anomaly history.
-
-```text architecture
-             ┌──────────────────────┐
-             │      PacketLens      │
-             │      Dashboard       │
-             └──────────┬───────────┘
-                        │
-                 REST / WebSocket
-                        │
-             ┌──────────▼───────────┐
-             │      Go Backend      │
-             ├──────────────────────┤
-             │   Probe Scheduler   │
-             │   Network Probes    │
-             │   Statistics        │
-             │   Anomaly Detection │
-             │   Data Management   │
-             └──────────┬───────────┘
-                        │
-             ┌──────────▼───────────┐
-             │       SQLite        │
-             │  Historical Data   │
-             │  Anomaly Episodes  │
-             └──────────────────────┘
-```
-
-## 03 · A Quick Look at PacketLens {#demo}
-
-Here's a short walkthrough of the application. The dashboard brings the measurements together so I can inspect current network behaviour and investigate what happened earlier.
+Here it is running:
 
 <figure class="post-video">
 <video controls="" playsinline="" preload="metadata">
 <source src="../../assets/videos/packetlens.mp4" type="video/mp4"/>
-                Your browser does not support HTML video.
-                <a href="../../assets/videos/packetlens.mp4">Open the PacketLens demo video</a>.
-              </video>
-<figcaption>PacketLens — application walkthrough.</figcaption>
+Your browser does not support HTML video.
+<a href="../../assets/videos/packetlens.mp4">Open the PacketLens demo video</a>.
+</video>
+<figcaption>A walkthrough of the PacketLens dashboard.</figcaption>
 </figure>
 
-<p class="video-note">
-              If your video has a different filename, update the <code>src</code> in this video
-              element to match the file inside <code>assets/videos/</code>.
-            </p>
+## Which part is slow? {#probes}
 
-## 04 · Collecting Network Measurements {#probes}
+When a page hangs, the delay could be in several places. PacketLens times two of them separately.
 
-I started with two types of probes: DNS and TCP. They measure different operations, so comparing them helps build a more complete picture of network behaviour.
-
-### DNS resolution
-
-DNS translates domain names into IP addresses. The time taken by a lookup is recorded as DNS resolution latency. This is the duration observed by the application; caching and resolver behaviour can affect it.
+The first is **DNS**, turning a name like `cloudflare.com` into an address:
 
 ```go dns-probe.go
 start := time.Now()
 
 _, err := net.LookupHost("cloudflare.com")
 elapsed := time.Since(start)
-
-if err != nil {
-    // Record a failed probe.
-    return
-}
-
-// Record the successful lookup duration.
-latency := elapsed.Milliseconds()
 ```
 
-### TCP connection latency
-
-For TCP, I measure how long it takes to establish a connection with a remote endpoint. This is connection-establishment time, not the time required to complete an HTTP request.
+The second is **TCP**, how long it takes to open a connection:
 
 ```go tcp-probe.go
 start := time.Now()
 
-conn, err := net.DialTimeout(
-    "tcp",
-    "1.1.1.1:443",
-    5*time.Second,
-)
-
+conn, err := net.DialTimeout("tcp", "1.1.1.1:443", 5*time.Second)
 elapsed := time.Since(start)
-
-if err != nil {
-    // Record a failed connection attempt.
-    return
-}
-defer conn.Close()
-
-latency := elapsed.Milliseconds()
 ```
 
-### Why Go?
+If lookups are slow but connections are fine, the resolver is the suspect. If it's the other way around, look at the network. Neither number is the time of a full page load, and a cached DNS answer will look suspiciously good, so I read them as clues.
 
-Go was a natural choice for this project. Its networking standard library is excellent, and goroutines make it convenient to perform multiple independent probes concurrently. I didn't want one slow network operation to block the entire monitoring system.
+The backend is in Go mostly for this part. Every probe can run in its own goroutine, so one target that takes five seconds to time out doesn't hold up the rest.
 
-## 05 · Understanding Latency {#latency}
+## The average is lying to you {#latency}
 
-Latency is probably the most obvious metric in a network monitoring application. However, looking at a single average doesn't tell us much about the actual behaviour of a network.
+Say you probe a server seven times:
 
-```text latency-sample.txt
-12 ms
-14 ms
-13 ms
-15 ms
-180 ms
-14 ms
-13 ms
-```
+<figure class="chart">
+<span class="chart-title">Seven connections, one after another</span>
+<span class="chart-note">Latency in milliseconds, example data</span>
+<div class="bar"><b>Probe 1</b><span><i style="--v:6.7"></i></span><output>12 ms</output></div>
+<div class="bar"><b>Probe 2</b><span><i style="--v:7.8"></i></span><output>14 ms</output></div>
+<div class="bar"><b>Probe 3</b><span><i style="--v:7.2"></i></span><output>13 ms</output></div>
+<div class="bar"><b>Probe 4</b><span><i style="--v:8.3"></i></span><output>15 ms</output></div>
+<div class="bar is-main"><b>Probe 5</b><span><i style="--v:100.0"></i></span><output>180 ms</output></div>
+<div class="bar"><b>Probe 6</b><span><i style="--v:7.8"></i></span><output>14 ms</output></div>
+<div class="bar"><b>Probe 7</b><span><i style="--v:7.2"></i></span><output>13 ms</output></div>
+<figcaption>The average is 37 ms, a number that none of these seven connections came close to. The median is 14 ms.</figcaption>
+</figure>
 
-The network appears reasonably stable most of the time, but there is a sudden spike. An average alone can hide this behaviour. That's why PacketLens tracks historical measurements and percentile-based statistics.
+This is exactly what bad Wi-Fi feels like: fine, fine, fine, *why is nothing loading*, fine. An average smears that one spike over everything else and describes a network that doesn't exist.
 
-| Metric | Meaning |
-| --- | --- |
-| P50 | Median latency |
-| P90 | 90% of measurements are at or below this value |
-| P95 | 95% of measurements are at or below this value |
-| P99 | 99% of measurements are at or below this value |
-| Maximum | Highest observed latency |
+So PacketLens keeps percentiles. P50 tells you what a normal probe looks like. P95 and P99 tell you how bad the slow ones get, and the slow ones are what you remember.
 
-P95 and P99 are particularly useful because they expose slow measurements that an average might conceal.
+## Steady beats fast {#jitter}
 
-## 06 · Jitter: Latency Is Not the Whole Story {#jitter}
-
-Latency tells us how long an operation takes. Jitter describes how much that latency varies between consecutive measurements.
-
-Consider two sequences:
-
-```text stable-network.txt
-20 ms
-21 ms
-19 ms
-22 ms
-20 ms
-21 ms
-```
-
-```text unstable-network.txt
-20 ms
-85 ms
-24 ms
-140 ms
-18 ms
-95 ms
-```
-
-The second network is much less consistent. A simple way to calculate the difference between consecutive latency measurements is:
+Latency also misses how *steady* a connection is. For that there's jitter, the difference between one measurement and the one before it:
 
 <p class="math-block">J<sub>t</sub> = |L<sub>t</sub> − L<sub>t−1</sub>|</p>
 
-Where <code>L<sub>t</sub></code> is the current latency and <code>L<sub>t−1</sub></code> is the previous latency.
+<figure class="chart">
+<span class="chart-title">Jitter on two networks</span>
+<span class="chart-note">Change between one probe and the next, example data</span>
+<div class="chart-group"><strong>Steady</strong>
+<div class="bar is-second"><b>20 → 21</b><span><i style="--v:0.8"></i></span><output>1 ms</output></div>
+<div class="bar is-second"><b>21 → 19</b><span><i style="--v:1.6"></i></span><output>2 ms</output></div>
+<div class="bar is-second"><b>19 → 22</b><span><i style="--v:2.5"></i></span><output>3 ms</output></div>
+<div class="bar is-second"><b>22 → 20</b><span><i style="--v:1.6"></i></span><output>2 ms</output></div>
+<div class="bar is-second"><b>20 → 21</b><span><i style="--v:0.8"></i></span><output>1 ms</output></div>
+</div>
+<div class="chart-group"><strong>Unsteady</strong>
+<div class="bar is-main"><b>20 → 85</b><span><i style="--v:53.3"></i></span><output>65 ms</output></div>
+<div class="bar is-main"><b>85 → 24</b><span><i style="--v:50.0"></i></span><output>61 ms</output></div>
+<div class="bar is-main"><b>24 → 140</b><span><i style="--v:95.1"></i></span><output>116 ms</output></div>
+<div class="bar is-main"><b>140 → 18</b><span><i style="--v:100.0"></i></span><output>122 ms</output></div>
+<div class="bar is-main"><b>18 → 95</b><span><i style="--v:63.1"></i></span><output>77 ms</output></div>
+</div>
+<figcaption>Each bar is the gap between two neighbouring measurements.</figcaption>
+</figure>
 
-For example:
+The one catch is that both measurements have to come from the same target and the same kind of probe. Subtract a DNS lookup from a TCP connection and you get a number, just not one that means anything.
 
-```text jitter-example.txt
-Previous latency: 20 ms
-Current latency:  85 ms
+## When is slow actually strange? {#anomalies}
 
-Jitter: |85 - 20|
-      = 65 ms
+The obvious rule is that anything over 100 ms is a problem. But 100 ms might be a disaster for one server and completely normal for another one far away.
+
+Each target needs its own idea of normal. PacketLens keeps a rolling median, plus the median distance from that median (called MAD), and flags whatever lands too far above:
+
+<p class="math-block">threshold = median + k × (1.4826 × MAD)</p>
+
+`k` sets how jumpy it is. The 1.4826 is there so that MAD lines up with standard deviation on normally distributed data. I used medians because one 180 ms spike would drag a mean upwards, and the detector would then start treating spikes as normal.
+
+The real detector does a bit more than this formula, because problems come in clumps. Three bad probes in a row are one incident, not three. PacketLens groups them into an episode with a start and a recovery, which also answers the question I had from the beginning: how long does it take to come back?
+
+## Zero is not the same as nothing {#timeseries}
+
+This is the bug I'd warn anyone about if they're building a dashboard.
+
+Suppose every probe in some minute failed. What should the latency chart show? If you let missing values become 0, the chart drops to 0 ms, and the worst minute of the day looks like the fastest.
+
+PacketLens leaves those buckets empty. A gap in the line looks a little ugly, and it's the truth. Anomalies get their own markers on top, so the line still only shows successful probes.
+
+## How it fits together {#architecture}
+
+```text architecture
+ Next.js dashboard
+        │  REST for history, WebSocket for live updates
+        ▼
+    Go backend      probes, statistics, anomaly detection
+        │
+        ▼
+     SQLite         measurements and anomaly episodes
 ```
 
-These consecutive differences can then be aggregated to calculate mean jitter over a collection of measurements. The important detail is that comparisons must use consecutive measurements from the same target and measurement stream.
+New measurements are pushed to the page over a WebSocket, so nobody has to keep refreshing. That connection can drop too, of course, so the dashboard has to notice and reconnect. A network monitor that silently freezes when the network breaks would be pretty embarrassing.
 
-## 07 · Detecting Network Anomalies {#anomalies}
+Besides latency and jitter, the dashboard has pages for availability, incidents, comparing DNS resolvers, exporting data, and correlations between targets. The last one is handy: if everything spikes at the same moment, it's probably your side and not theirs.
 
-A monitoring dashboard becomes considerably more useful when it can identify unusual behaviour automatically.
+## So what's wrong with the Wi-Fi? {#whats-next}
 
-A fixed threshold sounds simple: mark every measurement above 100 ms as an anomaly. But a latency of 100 ms might be unusual for one target and normal for another. I wanted the detector to adapt to the normal behaviour of individual targets.
+It's still unstable. PacketLens watches the problem, it doesn't fix it. But now I have graphs, which makes complaining a lot more convincing.
 
-### Rolling median and MAD
+Next I want to feed these measurements into a separate project that learns what trouble looks like, starting with Isolation Forest, and maybe spots a bad patch before it arrives. I'm also working on a standalone collector in Go, so that other tools can use the same data.
 
-PacketLens uses statistical baselines based on rolling median and Median Absolute Deviation (MAD). The median represents the central value of a collection of measurements, while MAD estimates how far measurements typically deviate from it.
-
-<p class="math-block">M = median(X)</p>
-
-<p class="math-block">D<sub>i</sub> = |X<sub>i</sub> − M|</p>
-
-<p class="math-block">MAD = median(D)</p>
-
-A robust upper threshold can be expressed as:
-
-<p class="math-block">T = M + k × (1.4826 × MAD)</p>
-
-Here, `k` controls sensitivity. The scaling factor makes MAD comparable to standard deviation under a normal distribution. This illustrates the statistical approach; the actual detection decision also depends on the rolling baseline and episode-handling logic.
-
-### Anomaly episodes
-
-I also wanted to avoid treating every consecutive anomalous measurement as a completely separate incident.
-
-```text anomaly-episode.txt
-Normal
-Normal
-Anomaly
-Anomaly
-Anomaly
-Normal
-Normal
-```
-
-Those three anomalous measurements belong to one episode, not three unrelated incidents. PacketLens tracks anomaly episodes, including their onset and recovery behaviour.
-
-## 08 · Time-Series Analytics {#timeseries}
-
-Collecting measurements is one thing. Displaying them correctly is another. I wanted the dashboard to show how latency changes over time without accidentally misrepresenting the data.
-
-One important decision was how to handle missing measurements. Suppose a time bucket contains no successful probes. Should its latency be displayed as zero? Absolutely not. Zero milliseconds would imply that a successful operation completed instantaneously.
-
-The bucket might contain no measurements at all, or every probe might have failed. These situations shouldn't be represented as successful measurements. PacketLens therefore keeps missing and all-failed buckets empty.
-
-### Anomaly markers
-
-The latency charts also display anomaly information. The line represents mean successful latency per time bucket, while separate markers represent anomaly-onset latency. Multiple anomaly episodes can occur within the same bucket, and each onset is counted.
-
-This keeps two different signals separate: how successful requests behaved, and when unusual network behaviour began.
-
-## 09 · Real-Time Monitoring {#realtime}
-
-I didn't want users to manually refresh the dashboard every few seconds to see new measurements. The backend streams updates to the frontend using WebSockets.
-
-This lets the dashboard receive new monitoring information as it becomes available, without repeatedly requesting the entire historical dataset.
-
-I also had to think about what happens when a connection drops. A real-time interface needs to handle disconnections and reconnect appropriately rather than silently stopping updates.
-
-## 10 · What the Dashboard Looks Like {#dashboard}
-
-The dashboard is divided into sections, each focusing on a particular aspect of network observability:
-
-- **Overview:** High-level network statistics and latency trends.
-- **TCP Analytics:** Connection latency and TCP performance.
-- **DNS Analytics:** Resolution statistics and resolver comparisons.
-- **Jitter:** Network variability and consecutive latency differences.
-- **Availability:** Probe success and availability statistics.
-- **Anomalies:** Detected anomaly episodes.
-- **Incidents:** Historical incident information.
-- **Correlations:** Relationships between measurements from different targets.
-- **Targets and Exports:** Configured targets and historical measurement exports.
-
-## 11 · What I Learned {#lessons}
-
-**Successful requests don't necessarily mean a healthy network.** A probe can succeed while taking hundreds of milliseconds to complete. Availability and performance are different dimensions.
-
-**Averages can hide interesting behaviour.** Percentiles, distributions and historical trends often reveal things that a single average cannot.
-
-**Missing data is not zero.** Treating unavailable measurements as valid values can quietly make monitoring dashboards misleading.
-
-**Anomaly detection is more complicated than setting a threshold.** Different targets can have different normal behaviour. Adaptive statistical baselines are more useful than one universal latency threshold.
-
-**Real-time systems need to think about failure.** Network connections drop, probes time out and data becomes unavailable. A monitoring application needs to handle these situations instead of assuming everything will work perfectly.
-
-Perhaps the biggest lesson was that networking stopped feeling abstract once I built something that could observe it. TCP connections, DNS lookups, latency, jitter and concurrency became things I could actually measure and investigate.
-
-## 12 · Why Am I Cooler Than Random Kids? {#coolness}
-
-This section is obviously peer-reviewed science.
-
-```bash coolness.sh
-$ ./why-am-i-cooler
-
-checking credentials...
-
-[✓] built a network monitoring platform
-[✓] implemented TCP probing
-[✓] implemented DNS probing
-[✓] measured latency and jitter
-[✓] built time-series analytics
-[✓] implemented statistical anomaly detection
-[✓] tracked anomaly episodes
-[✓] added real-time monitoring
-[✓] built a dashboard
-[✓] investigated college Wi-Fi
-
-college-wifi.exe:
-
-[!] still unstable
-
-verdict:
-
-PacketLens is cooler.
-
-confidence interval:
-
-probably
-
-exit code: 0
-```
-
-Is this a scientifically valid way to establish coolness? No.
-
-Did I spend an unreasonable amount of time investigating the college Wi-Fi instead of simply using mobile data? Also no comment.
-
-## 13 · What's Next? {#whats-next}
-
-PacketLens is already useful as a monitoring platform, but there is plenty more I want to explore.
-
-The biggest idea is machine learning. I'm interested in building a separate network intelligence engine that consumes measurements collected by PacketLens and learns to identify unusual network behaviour.
-
-- Unsupervised anomaly detection using Isolation Forest.
-- Predicting network degradation using historical measurements.
-- Classifying network conditions automatically.
-- Detecting correlated anomalies across multiple destinations.
-- Forecasting future latency.
-
-I'm also working on a separate Go-based network telemetry collector. The idea is to make network data collection reusable infrastructure that can eventually feed other monitoring and analysis systems.
-
-## 14 · Source Code {#source}
-
-PacketLens is open source. You can find the implementation, documentation and development history in the repository.
-
-<p><a href="https://github.com/TaH00R/packetlens" rel="noopener" target="_blank">→ Open PacketLens on GitHub</a></p>
-
-```text repository
-packetlens/
-├── backend/
-│   └── Go networking and API
-├── frontend/
-│   └── Next.js dashboard
-└── README.md
-```
-
----
-
-**I originally built PacketLens because I wanted to understand why my college Wi-Fi was behaving so strangely.**
-
-It turned into a project where I got to explore networking, Go concurrency, time-series analytics, statistical anomaly detection and real-time systems.
-
-And I got a pretty useful dashboard out of it. Not a bad trade for being annoyed at the internet.
+The code is on GitHub: [TaH00R/packetlens](https://github.com/TaH00R/packetlens).

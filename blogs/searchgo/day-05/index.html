@@ -14,8 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />
 </head>
 
-<body data-cwd="~/blog/searchgo/day-05" data-root="../../../">
-  <div class="wallpaper" aria-hidden="true"></div>
+<body class="reading-page" data-cwd="~/blog/searchgo/day-05" data-root="../../../">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="panel">
@@ -47,30 +46,20 @@
     </div>
   </header>
 
-  <main id="main" class="desktop desktop-surface blog-page">
-    <section class="terminal window blog-terminal">
-      <div class="term-titlebar">
-        <span class="term-dots" aria-hidden="true">
-          <i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i>
-        </span>
-        <span class="term-title"><b>TaHooR@arch</b>: ~/blog/searchgo/day-05</span>
-        <span></span>
-      </div>
-
-      <div class="term-body">
-        <div class="blog-layout">
-          <article>
-            <header>
-              <h1>Day 05: Inverting the index</h1>
-              <div class="post-meta">
-                <span class="meta-item">09 Dec 2026</span>
-                <span class="meta-sep">·</span>
-                <span class="meta-item">SearchGO</span>
-              </div>
-              <div class="post-tags"><span class="tag">#Go</span>
+  <main id="main" class="reading">
+    <div class="blog-layout">
+      <article>
+        <header>
+          <h1>Day 05: Inverting the index</h1>
+          <div class="post-meta">
+            <span class="meta-item">09 Dec 2026</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-item">SearchGO</span>
+          </div>
+          <div class="post-tags"><span class="tag">#Go</span>
 <span class="tag">#Systems</span>
 <span class="tag">#Information Retrieval</span></div>
-            </header>
+        </header>
 
 <link rel="stylesheet" href="/assets/css/searchgo.css">
 <script defer src="/assets/js/searchgo-data.js"></script>
@@ -147,12 +136,10 @@ go test -run 'TestSearch|TestDifferential' -v</code></pre>
 <p>Expect one AND hit titled Concurrency and three OR hits, with Concurrency first. The lab reads <code>url</code>, <code>title</code>, <code>text</code> JSON fields, so an imported plain-text corpus can use the same format. Start with 1,000 documents before scaling. The lab intentionally caps its file at 64 MiB and documents at 100k; it is not the million-document production benchmark executable. For AG News, use a permitted dataset and convert records to JSONL while preserving their source and license; the <a href="https://huggingface.co/datasets/fancyzhx/ag_news">dataset reference</a> is a starting point, not proof it is byte-identical to my historical input.</p>
 <p><strong>Exit criteria:</strong> postings are sorted with no duplicate IDs per term, corpus statistics match a manually verified fixture, AND/OR counts are correct, scores match a hand calculation, and saving/loading doesn't change ranking.</p>
 <nav class="sg-nav" aria-label="Chapter navigation"><a href="/blogs/searchgo/">← Series home</a><a href="/blogs/searchgo/day-04/">← Previous</a><a href="/blogs/searchgo/day-06/">Next chapter →</a></nav>
-          </article>
+      </article>
 
-          <aside class="toc"></aside>
-        </div>
-      </div>
-    </section>
+      <aside class="toc"></aside>
+    </div>
   </main>
 
   <script src="../../../assets/data/site.js"></script>

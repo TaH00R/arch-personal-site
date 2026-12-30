@@ -14,8 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />
 </head>
 
-<body data-cwd="~/blog/searchgo/day-10" data-root="../../../">
-  <div class="wallpaper" aria-hidden="true"></div>
+<body class="reading-page" data-cwd="~/blog/searchgo/day-10" data-root="../../../">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="panel">
@@ -47,30 +46,20 @@
     </div>
   </header>
 
-  <main id="main" class="desktop desktop-surface blog-page">
-    <section class="terminal window blog-terminal">
-      <div class="term-titlebar">
-        <span class="term-dots" aria-hidden="true">
-          <i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i>
-        </span>
-        <span class="term-title"><b>TaHooR@arch</b>: ~/blog/searchgo/day-10</span>
-        <span></span>
-      </div>
-
-      <div class="term-body">
-        <div class="blog-layout">
-          <article>
-            <header>
-              <h1>Day 10: Making search engines fight each other</h1>
-              <div class="post-meta">
-                <span class="meta-item">09 Dec 2026</span>
-                <span class="meta-sep">·</span>
-                <span class="meta-item">SearchGO</span>
-              </div>
-              <div class="post-tags"><span class="tag">#Go</span>
+  <main id="main" class="reading">
+    <div class="blog-layout">
+      <article>
+        <header>
+          <h1>Day 10: Making search engines fight each other</h1>
+          <div class="post-meta">
+            <span class="meta-item">09 Dec 2026</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-item">SearchGO</span>
+          </div>
+          <div class="post-tags"><span class="tag">#Go</span>
 <span class="tag">#Systems</span>
 <span class="tag">#Information Retrieval</span></div>
-            </header>
+        </header>
 
 <link rel="stylesheet" href="/assets/css/searchgo.css">
 <script defer src="/assets/js/searchgo-data.js"></script>
@@ -152,12 +141,10 @@
 <p>Include environment information, corpus checksums, commands, raw run files, errors, correctness checks, versioned harnesses and any reconstruction caveats. State where other engines beat your engine, because that's where your next interesting engineering problem is hiding. For SearchGO the full original million-document ranking comparison remains incomplete, and the recovered Wikipedia logs alone cannot establish byte-for-byte corpus reproduction. The reconstructed scripts are useful, but they are not the original source snapshots.</p>
 <p><strong>Exit criteria:</strong> a stranger can identify what you measured, reproduce the setup with documented inputs, verify matching semantics, inspect raw measurements and see limitations without needing to trust the prettiest graph on your website.</p>
 <nav class="sg-nav" aria-label="Chapter navigation"><a href="/blogs/searchgo/">← Series home</a><a href="/blogs/searchgo/day-09/">← Previous</a><a href="/blogs/searchgo/scalability/">Next chapter →</a></nav>
-          </article>
+      </article>
 
-          <aside class="toc"></aside>
-        </div>
-      </div>
-    </section>
+      <aside class="toc"></aside>
+    </div>
   </main>
 
   <script src="../../../assets/data/site.js"></script>

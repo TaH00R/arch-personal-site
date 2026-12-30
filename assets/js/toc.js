@@ -10,17 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    const windowed = window.matchMedia('(min-width: 761px) and (pointer: fine)').matches;
-    const scrollRoot = windowed ? article.closest('.term-body') : null;
-
     function scrollToHeading(target, smooth) {
-        if (scrollRoot) {
-            const top = target.getBoundingClientRect().top - scrollRoot.getBoundingClientRect().top + scrollRoot.scrollTop - 16;
-            scrollRoot.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
-        } else {
-            const top = target.getBoundingClientRect().top + window.scrollY - 100;
-            window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
-        }
+        const top = target.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
     }
 
     const tocNav = document.createElement('nav');
@@ -71,8 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tocContainer.appendChild(tocNav);
 
     const observerOptions = {
-        root: scrollRoot,
-        rootMargin: scrollRoot ? '-8px 0px -78% 0px' : '-100px 0px -70% 0px',
+        rootMargin: '-90px 0px -70% 0px',
         threshold: 0
     };
 

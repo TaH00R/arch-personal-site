@@ -14,8 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />
 </head>
 
-<body data-cwd="~/blog/http-bench" data-root="../../">
-  <div class="wallpaper" aria-hidden="true"></div>
+<body class="reading-page" data-cwd="~/blog/http-bench" data-root="../../">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="panel">
@@ -47,33 +46,23 @@
     </div>
   </header>
 
-  <main id="main" class="desktop desktop-surface blog-page">
-    <section class="terminal window blog-terminal">
-      <div class="term-titlebar">
-        <span class="term-dots" aria-hidden="true">
-          <i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i>
-        </span>
-        <span class="term-title"><b>TaHooR@arch</b>: ~/blog/http-bench</span>
-        <span></span>
-      </div>
-
-      <div class="term-body">
-        <div class="blog-layout">
-          <article>
-            <header>
-              <h1>I Made Six Languages Fight Over an HTTP Server</h1>
-              <div class="post-meta">
-                <span class="meta-item">04 Oct 2026</span>
-                <span class="meta-sep">·</span>
-                <span class="meta-item">Systems</span>
-                <span class="meta-sep">·</span>
-                <span class="meta-item">Benchmarking</span>
-              </div>
-              <div class="post-tags"><span class="tag">#Systems</span>
+  <main id="main" class="reading">
+    <div class="blog-layout">
+      <article>
+        <header>
+          <h1>Building and Benchmarking the Same HTTP Server in Six Languages</h1>
+          <div class="post-meta">
+            <span class="meta-item">04 Oct 2026</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-item">Systems</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-item">Benchmarking</span>
+          </div>
+          <div class="post-tags"><span class="tag">#Systems</span>
 <span class="tag">#Networking</span>
 <span class="tag">#Go</span>
 <span class="tag">#Benchmarking</span></div>
-            </header>
+        </header>
 
 <p>I had a very normal thought: <em>what happens if I write the same HTTP server in six different languages and make all of them suffer under the same workload?</em></p>
 <p>So that is exactly what I did. This post is about the server itself, why I built it, how the six implementations differ, and what happened when I pushed concurrent connections from 1 all the way to 1000.</p>
@@ -379,12 +368,10 @@ exit code: 0</code></pre>
 <hr>
 <p><strong>I built this because I wanted to understand what was happening underneath the HTTP abstraction.</strong></p>
 <p>Also because “write the same HTTP server six times and benchmark it” is a much cooler weekend project than “make a to-do app”, and I will die on this hill.</p>
-          </article>
+      </article>
 
-          <aside class="toc"></aside>
-        </div>
-      </div>
-    </section>
+      <aside class="toc"></aside>
+    </div>
   </main>
 
   <script src="../../assets/data/site.js"></script>

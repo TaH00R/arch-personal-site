@@ -1,11 +1,10 @@
 ---
-title: "I Made Six Languages Fight Over an HTTP Server"
+title: "Building and Benchmarking the Same HTTP Server in Six Languages"
 date: "2026-10-04"
 description: "I built roughly the same HTTP server in C, C++, Go, Java, JavaScript and Python, then made them fight over the same workload."
 tags: ["Systems", "Networking", "Go", "Benchmarking"]
 pageTitle: "HTTP Bench"
 categories: ["Systems", "Benchmarking"]
-listingTitle: "Writing the same HTTP server in different languages"
 listingDescription: "A small benchmark across C++, Java, Python, Go and JavaScript."
 listingTags: ["Systems", "Go", "Benchmarking"]
 highlightLanguages: ["http"]

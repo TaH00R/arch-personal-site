@@ -1,236 +1,116 @@
 ---
-title: "I Built a Mathematical Laboratory Because Equations Deserve Better Than a Whiteboard"
+title: "Mathematical Laboratory: 50 Interactive Simulations in JavaScript"
 date: "2026-10-31"
 description: "I built 50 interactive mathematical experiments to turn abstract equations into things you can see, change and break."
 tags: ["Mathematics", "JavaScript", "Visualization", "Simulation"]
 pageTitle: "Mathematical Laboratory"
 categories: ["Mathematics", "Interactive Experiments"]
-listingTitle: "50 different mathematical visualizations"
 listingDescription: "Explaining mathematical visualizations."
 listingTags: ["Math", "Experiments", "Research"]
-terminalTitle: "\\~/blog/mathematical-laboratory"
-highlightLanguages: ["http"]
 ---
 
-Mathematics has a marketing problem. Someone writes down a beautiful equation, puts it in a textbook, and then expects me to appreciate it while it sits there doing absolutely nothing.
+Mathematics has a marketing problem. Someone writes down a beautiful equation, puts it in a textbook, and expects you to appreciate it while it sits there doing nothing.
 
-I wanted to *poke* the equations. Change a number. Drag a point. Start a simulation. Watch everything go wrong for reasons that are, annoyingly, mathematically correct.
+I wanted to *poke* the equations. So I built 50 small simulations where you can drag things, change numbers and watch what happens. They're all at [experiments.tahoor.dev](https://experiments.tahoor.dev), and they run in the browser with nothing to install.
 
-So I made **Mathematical Laboratory**: a collection of **50 interactive experiments** built with HTML, CSS and JavaScript. It covers fractals, chaos, probability, number theory, geometry, calculus and a few subjects that refuse to stay politely inside one category.
+You could read about them here. It's more fun to open the site next to this post and try these five.
 
-<blockquote>The point wasn't to make 50 pretty animations. It was to make the difference between <em>knowing a formula</em> and <em>understanding what it does</em> a little smaller.</blockquote>
+## Start two pendulums almost the same {#chaos}
 
-## 01 · Why Build a Mathematical Laboratory? {#why}
+Open the **double pendulum**. It's one pendulum hanging from another, and there is no randomness in it anywhere. The equations decide everything.
 
-There is a big difference between reading “small changes in initial conditions can lead to large differences later” and watching two pendulums with almost identical starting angles drift into completely different trajectories.
+The page runs two of them at once, with starting angles that are nearly identical. For a while they move together. Then they drift apart, and soon they have nothing to do with each other. Make the `initial separation` slider as small as you like. It only buys you time.
 
-Or reading that random experiments converge to predictable probabilities, versus actually running the trials and watching the results wobble around before settling down.
+That's chaos, and it isn't the same as random. You could predict it perfectly if you knew the starting angle *exactly*, and you never do.
 
-I wanted a place to do those experiments without installing a giant mathematical software stack or starting a new project for every equation. Open a page, touch the controls, and immediately get something worth asking questions about.
+**If you liked that:** strange attractors, where a path never repeats but never leaves its shape either.
 
-That also meant keeping the experiments independent. Every model gets its own page and implementation, but the interface and basic interactions feel familiar across the collection.
+## Refuse to switch doors {#probability}
 
-## 02 · Fifty Experiments, Several Rabbit Holes {#catalogue}
+In the **Monty Hall** problem there are three doors and one prize. You pick a door. The host, who knows where the prize is, opens a losing one and offers you a switch.
 
-The <a href="https://experiments.tahoor.dev" rel="noopener" target="_blank">homepage</a> is a catalogue, not one massive simulation pretending to do everything. The 50 entries are grouped into topics, and every page is an invitation to play with a particular idea.
+Most people feel it's 50/50 by now. It isn't:
 
-| Area | Things you can investigate |
-| --- | --- |
-| Fractals & chaos | Mandelbrot, Burning Ship, Newton fractals, strange attractors, cellular automata and the chaos game |
-| Probability | Monty Hall, birthdays, random walks, Bayes, Markov chains, percolation and Monte Carlo experiments |
-| Calculus & numerical methods | Derivatives, integration, Taylor series, Runge–Kutta, Fourier transforms and gradient descent |
-| Geometry & linear algebra | Voronoi diagrams, Möbius strips, eigenvectors, convex hulls, Delaunay triangulation and geodesics |
-| Number theory | Prime spirals, factorization, prime gaps and the Collatz process |
+<figure class="chart" style="--label:7rem">
+<span class="chart-title">Chance of winning</span>
+<span class="chart-note">Standard rules: the host always opens a losing door</span>
+<div class="bar"><b>Stay</b><span><i style="--v:33.3"></i></span><output>1 in 3</output></div>
+<div class="bar is-main"><b>Switch</b><span><i style="--v:66.7"></i></span><output>2 in 3</output></div>
+<figcaption>Your first pick is right one time in three. The other two times, the host has just shown you where the prize is.</figcaption>
+</figure>
 
-And then there are experiments like mathematical music, the double-slit simulation, N-body gravity and a universe drawn using the golden angle. Apparently I wasn't particularly interested in keeping the syllabus under control.
+If you don't believe it, good. The page plays hundreds of games for you and keeps score for both strategies. The numbers wobble around at first, and watching them settle is half the point. Then set it to ten doors, where the host opens eight of them, and staying suddenly feels silly.
 
-## 03 · Fractals: One Rule, Ridiculous Complexity {#fractals}
+**If you liked that:** the birthday problem, Buffon's needle and gambler's ruin, which are all rude to your intuition in different ways.
 
-The Mandelbrot set is the clearest example of how much visual complexity can hide inside a tiny rule. Start with zero, repeatedly square the complex value and add a constant:
+## Zoom in until you get bored {#fractals}
 
-```text mandelbrot equation
-z₀ = 0
-zₙ₊₁ = zₙ² + c
+You won't. The **Mandelbrot set** comes from one line:
 
-If the orbit escapes, color the point by
-how many iterations it took to escape.
+```text
+zₙ₊₁ = zₙ² + c,   starting from z₀ = 0
 ```
 
-That's the trick. Each pixel represents a different complex number `c`, and its color depends on what happens when the recurrence runs. The boundary is where the interesting things happen; zoom in and familiar-looking structures keep giving way to more detail.
+Every pixel is a different `c`. Repeat the line, and if the number runs away, colour the pixel by how quickly it escaped. That's the entire recipe, and the edge keeps showing new detail. This page draws on the GPU and lets you zoom in hundreds of billions of times.
 
-The original Mandelbrot explorer has its own deep-zoom implementation, including GPU rendering. The broader fractal explorer is a separate, more bounded playground. Those aren't interchangeable claims: the latter caps its zoom, while the dedicated Mandelbrot page is designed to go dramatically deeper.
+Then open the **Burning Ship**. It's the same formula, except you drop the minus signs before squaring:
 
-The Burning Ship fractal adds absolute values to the real and imaginary coordinates before squaring. Newton fractals turn numerical root finding into colored regions of attraction. Similar ingredients, wildly different pictures.
-
-```text burning ship
+```text
 zₙ₊₁ = (|Re(zₙ)| + i|Im(zₙ)|)² + c
 ```
 
-A tiny change to an iteration rule can reshape an entire mathematical world. That's a better demonstration than staring at the formula and politely nodding.
+One small change to the rule, and you get a completely different world.
 
-## 04 · Chaos Is Not the Same as Randomness {#chaos}
+**If you liked that:** Newton fractals, which are what you get when you colour in a root-finding method.
 
-The double pendulum is one of my favorite examples. Two linked pendulums obey deterministic equations, yet two nearly identical starting configurations can become visibly different as time passes.
+## Make the maths wrong on purpose {#calculus}
 
-The strange-attractor experiment explores the same broader idea from another direction: a trajectory can stay in a bounded region without settling into a simple loop. You get structure without easy long-term prediction.
+Computers can't follow a curve smoothly. They take steps, and each step is a little off. The **numerical methods race** puts three ways of stepping on the same equation, `y′ = y`, where we know that the right answer is `eᵗ`.
 
-And with reaction–diffusion, the apparent chaos becomes spots, stripes and moving boundaries. The Gray–Scott model combines diffusion with reactions, making pattern formation something you can influence by changing the parameters.
+Turn the number of steps down and watch them fall behind. To see why, here's the extreme case worked out by hand: a single step from 0 to 1, where the true answer is about 2.718.
 
-```text reaction diffusion
-∂u/∂t = Dᵤ∇²u − uv² + f(1 − u)
+<figure class="chart" style="--label:7rem">
+<span class="chart-title">One big step towards e</span>
+<span class="chart-note">Value at t = 1 after a single step</span>
+<div class="bar"><b>Euler</b><span><i style="--v:73.6"></i></span><output>2.000</output></div>
+<div class="bar"><b>Midpoint</b><span><i style="--v:92.0"></i></span><output>2.500</output></div>
+<div class="bar"><b>RK4</b><span><i style="--v:99.6"></i></span><output>2.708</output></div>
+<div class="bar is-main"><b>Exact</b><span><i style="--v:100"></i></span><output>2.718</output></div>
+<figcaption>Runge–Kutta looks at the slope four times per step. It does more work and gets much closer.</figcaption>
+</figure>
 
-Diffusion spreads concentrations.
-Reaction and feed terms reshape the pattern.
-```
+I like this one because textbooks mostly show you methods working. Seeing *how* they fail tells you when to trust them.
 
-In all three cases the fun is not just watching motion. It's changing one input and noticing exactly when your intuition stops being useful.
+**If you liked that:** Fourier epicycles, which redraw your scribble using nothing but spinning circles.
 
-## 05 · Probability Is Much More Convincing When It Misbehaves {#probability}
+## Drag a border by moving a dot {#geometry}
 
-Consider the Monty Hall problem. Three doors, one prize, and a host who knows where the prize is. After the host opens a losing door, switching gives a **2/3** chance of winning under the standard rules, instead of the **1/3** chance from staying.
+A **Voronoi diagram** gives every point on the screen to its nearest seed. Move one seed, and all its neighbours have to redraw their borders.
 
-On paper that result seems suspicious. With repeated simulated games, it becomes much harder to argue with.
+Then change what "nearest" means. Switch from Euclidean to Manhattan distance, and the same dots carve up the screen in a different way. Nothing moved, only the definition did.
 
-```text monty hall
-Standard Monty Hall setup:
+**If you liked that:** the Möbius strip, hyperbolic geometry on a disk, and a travelling salesman demo that finds good routes, but not guaranteed best ones.
 
-P(win | always stay)   = 1/3
-P(win | always switch) = 2/3
-```
+## The other 45 {#catalogue}
 
-The probability section also covers the birthday problem, Galton boards, Buffon's needle, gambler's ruin, random walks, Bayesian updating, Markov chains, percolation and Monte Carlo sampling. Each takes a different route to the same lesson: individual outcomes can be messy even when the underlying statistics are precise.
+There's also prime spirals, reaction–diffusion patterns, N-body gravity, a double-slit simulation, music built from harmonics, and a universe drawn with the golden angle. I didn't try very hard to stick to a syllabus.
 
-These are simulated trials, not magic proof machines. A finite run will fluctuate around a theoretical answer. That's part of what makes them worth watching.
+## What's under it {#architecture}
 
-## 06 · Geometry Isn't Always Flat, Straight or Sensible {#geometry}
+It's plain HTML, CSS and JavaScript, with no build step. Each experiment has its own folder with its own model, and a few shared files hold the drawing tools and the maths helpers. One simulation never depends on another, so breaking the pendulum can't break the primes.
 
-The Voronoi experiment divides space according to whichever seed point is closest. Move one seed, and its territory changes. Switch the distance metric, and even the meaning of “closest” changes.
-
-The Möbius strip explores a surface with one continuous side and one boundary. Hyperbolic geometry uses the Poincaré disk to represent an infinite geometry inside a finite circle. Geodesics compare routes on a sphere, where the locally shortest path is not generally a straight-looking line on a flat map.
-
-There's more computational geometry here too: convex hulls, Delaunay triangulation, Bézier curves, sphere projections and a traveling-salesman route explorer.
-
-<blockquote>Sometimes the most useful mathematical question is simply: “What happens if I drag this point over there?”</blockquote>
-
-The traveling-salesman demo is deliberately an approximation: nearest-neighbor followed by 2-opt improvements, not an exact solver that guarantees the shortest possible tour. That distinction matters.
-
-## 07 · Calculus and Numerical Methods, Without the Handwaving {#calculus}
-
-For calculus, I wanted to see approximations *fail* as well as succeed. The numerical-methods race compares Euler, midpoint and fourth-order Runge–Kutta on the same differential equation:
-
-```text numerical methods
-y′ = y,  y(0) = 1
-
-Exact solution: y(t) = eᵗ
-
-Compare:
-  Euler
-  Midpoint
-  RK4
-```
-
-Change the step size and watch the error change. Taylor series show how derivatives near one point can approximate a function. Integration experiments compare rectangles, trapezoids and Simpson's rule. Gradient descent turns “move against the gradient” into a path you can follow.
-
-Fourier epicycles reconstruct a drawing by adding rotating circles. The Fourier transform experiment decomposes a sampled signal into frequency components. Mathematical music builds waveforms from harmonics, showing that a relatively small mathematical description can change what a sound would be like.
-
-Under the hood, these are finite numerical models, with real limits on sampling, precision, step sizes and supported expressions. Those limitations aren't bugs in mathematics; they're part of doing mathematics with a computer.
-
-## 08 · How the Laboratory Is Built {#architecture}
-
-Despite the number of demos, this is a static web project. The repository documents **no installation and no build step** for normal browsing: open the homepage, or serve the folder locally if you prefer HTTP.
-
-```text repository structure
+```text
 mathematical-laboratory/
-├── index.html
-├── experiments.js
-├── shared.css
-├── shared/
-│   ├── lab.js
-│   └── math.js
+├── experiments.js        the catalogue
+├── shared/               canvas, controls and maths helpers
 ├── 01-mandelbrot/
-│   ├── index.html
-│   ├── style.css
-│   ├── script.js
-│   └── README.md
 ├── 02-burning-ship/
 ├── ...
 └── 50-mathematical-universe/
 ```
 
-The catalogue lives in `experiments.js`. Individual experiment folders own their simulation model, parameters, presets and explanations. The shared laboratory module provides canvas and control primitives, while the shared math module collects reusable numerical helpers.
+A lot of the details are things you only notice when they're missing. Scrolling the page doesn't drag the graph. Sound never starts by itself. If your system asks for reduced motion, animations start paused. You can step through a simulation one frame at a time, and save a picture when something pretty happens by accident.
 
-That separation matters: one demo doesn't need to import another demo's physics or mathematical assumptions just to draw a point on the screen.
+These are still simulations, so they have limits. Fractals stop after a set number of repeats, gravity is softened so that nothing flies off to infinity, and random trials only ever *approach* the true answer. None of this replaces a proof. It just gives you a reason to want one.
 
-```bash run locally
-# from the project directory
-python -m http.server 8000
-
-# then open http://localhost:8000
-```
-
-## 09 · The Controls Are Part of the Explanation {#interaction}
-
-Every experiment gives you a short concept explanation, a formula and something to try. Controls sit beside the visualization on desktop and move below it on smaller screens. You can manipulate relevant points and shapes with a mouse or touch.
-
-For dynamic simulations, there are Pause, Step and Reset controls. Presets give useful starting configurations; Restart keeps your current parameters. View controls handle scale, line weight and the reference grid. Save PNG and Fullscreen let you keep the interesting accidents.
-
-There are deliberate quality-of-life details too: normal scrolling doesn't accidentally pan a graph, reduced-motion preferences start new animations paused, and sound only starts after an explicit action.
-
-A laboratory is only useful if experimenting feels natural instead of like you're fighting the interface.
-
-## 10 · Making Sure Fifty Demos Don't Turn Into Fifty Bugs {#testing}
-
-There are documented checks for mathematical reference calculations, expression parsing, model independence, presets, parameters and project links. A separate browser check covers desktop and narrow viewport sizes, control extremes and selected screenshots.
-
-```bash verification
-node --test tests/math.test.js tests/projects.test.js
-node tests/browser-check.js
-```
-
-The browser check is optional, uses Microsoft Edge on Windows and doesn't require npm dependencies. These commands are the documented verification workflow; I'm not claiming a fresh test run or a performance benchmark here.
-
-There's also an honest numerical scope: finite iterations for fractals, softened fixed-step N-body gravity, approximate route optimization, sampled integrals and trial counts that can only estimate probabilities. Putting numbers on a screen doesn't make their assumptions disappear.
-
-## 11 · What I Took Away From This {#lessons}
-
-The first lesson is that mathematical understanding gets better when you can vary the inputs. You stop memorizing what the answer is supposed to look like and start developing a feel for *why* it looks that way.
-
-The second is that visualization forces you to confront implementation details. A beautiful formula might need discretization, numerical safeguards, finite precision, iteration limits and a reasonably sensible user interface before it becomes a usable experiment.
-
-The third is that a collection of small independent experiments can be more useful than one giant, complicated application. Each page has a question, a model and some room to play.
-
-Also, it turns out that doing mathematics with sliders is an excellent way to lose track of an afternoon.
-
-## 12 · The Completely Unbiased Coolness Report {#coolness}
-
-The following results have not been reviewed by any respectable journal.
-
-```bash laboratory-status.sh
-$ ./evaluate-life-choices
-
-[✓] 50 interactive experiments
-[✓] fractals that refuse to stop fractaling
-[✓] pendulums demonstrating chaos
-[✓] probabilities arguing with intuition
-[✓] geometry being geometrically suspicious
-[✓] numerical methods making errors visibly
-[✓] zero mandatory build steps
-
-[?] should probably study actual coursework
-
-verdict: mathematics is significantly less boring
-confidence: visually compelling
-exit code: 0
-```
-
-## 13 · Source and How to Explore It {#source}
-
-Start with the <a href="https://github.com/TaH00R/mathematical-laboratory" rel="noopener" target="_blank">project's</a> `index.html` catalogue. Pick a topic, open the experiment, read its formula, then change one control at a time. The README in each experiment folder explains the model and a few useful things to try.
-
-Nothing here is a replacement for a proof or a high-precision scientific solver. It's a place to make abstract ideas concrete, notice patterns, and ask better questions.
-
----
-
-**I built the Mathematical Laboratory because I wanted equations to do something instead of just sitting in a notebook looking important.**
-
-Fifty experiments later, I think they got the message.
+The code is on GitHub: [TaH00R/mathematical-laboratory](https://github.com/TaH00R/mathematical-laboratory). Pick a page, change one number at a time, and don't blame me for the rest of your afternoon.

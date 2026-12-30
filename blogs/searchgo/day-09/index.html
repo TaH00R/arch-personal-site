@@ -14,8 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />
 </head>
 
-<body data-cwd="~/blog/searchgo/day-09" data-root="../../../">
-  <div class="wallpaper" aria-hidden="true"></div>
+<body class="reading-page" data-cwd="~/blog/searchgo/day-09" data-root="../../../">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="panel">
@@ -47,30 +46,20 @@
     </div>
   </header>
 
-  <main id="main" class="desktop desktop-surface blog-page">
-    <section class="terminal window blog-terminal">
-      <div class="term-titlebar">
-        <span class="term-dots" aria-hidden="true">
-          <i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i>
-        </span>
-        <span class="term-title"><b>TaHooR@arch</b>: ~/blog/searchgo/day-09</span>
-        <span></span>
-      </div>
-
-      <div class="term-body">
-        <div class="blog-layout">
-          <article>
-            <header>
-              <h1>Day 09: A search engine needs a search bar</h1>
-              <div class="post-meta">
-                <span class="meta-item">09 Dec 2026</span>
-                <span class="meta-sep">·</span>
-                <span class="meta-item">SearchGO</span>
-              </div>
-              <div class="post-tags"><span class="tag">#Go</span>
+  <main id="main" class="reading">
+    <div class="blog-layout">
+      <article>
+        <header>
+          <h1>Day 09: A search engine needs a search bar</h1>
+          <div class="post-meta">
+            <span class="meta-item">09 Dec 2026</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-item">SearchGO</span>
+          </div>
+          <div class="post-tags"><span class="tag">#Go</span>
 <span class="tag">#Systems</span>
 <span class="tag">#Information Retrieval</span></div>
-            </header>
+        </header>
 
 <link rel="stylesheet" href="/assets/css/searchgo.css">
 <script defer src="/assets/js/searchgo-data.js"></script>
@@ -102,12 +91,10 @@
 <p>Test the last-request-wins invariant by delaying query A, issuing query B and allowing A to finish after B. The screen must still show B. Test titles containing <code>&lt;script&gt;</code> as plain text, invalid link schemes, empty results, network failures and accessibility keyboard flow. The lab's Go tests verify the root route and API; actual browser behavior needs manual or automated browser testing.</p>
 <p><strong>Exit criteria:</strong> search results appear in a browser, stale responses can't replace new ones, text is safe to render, and you can separately report API time and query-to-DOM time.</p>
 <nav class="sg-nav" aria-label="Chapter navigation"><a href="/blogs/searchgo/">← Series home</a><a href="/blogs/searchgo/day-08/">← Previous</a><a href="/blogs/searchgo/day-10/">Next chapter →</a></nav>
-          </article>
+      </article>
 
-          <aside class="toc"></aside>
-        </div>
-      </div>
-    </section>
+      <aside class="toc"></aside>
+    </div>
   </main>
 
   <script src="../../../assets/data/site.js"></script>

@@ -14,8 +14,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />
 </head>
 
-<body data-cwd="~/blog/searchgo/scalability" data-root="../../../">
-  <div class="wallpaper" aria-hidden="true"></div>
+<body class="reading-page" data-cwd="~/blog/searchgo/scalability" data-root="../../../">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="panel">
@@ -47,30 +46,20 @@
     </div>
   </header>
 
-  <main id="main" class="desktop desktop-surface blog-page">
-    <section class="terminal window blog-terminal">
-      <div class="term-titlebar">
-        <span class="term-dots" aria-hidden="true">
-          <i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i>
-        </span>
-        <span class="term-title"><b>TaHooR@arch</b>: ~/blog/searchgo/scalability</span>
-        <span></span>
-      </div>
-
-      <div class="term-body">
-        <div class="blog-layout">
-          <article>
-            <header>
-              <h1>Bonus: One million documents</h1>
-              <div class="post-meta">
-                <span class="meta-item">09 Dec 2026</span>
-                <span class="meta-sep">·</span>
-                <span class="meta-item">SearchGO</span>
-              </div>
-              <div class="post-tags"><span class="tag">#Go</span>
+  <main id="main" class="reading">
+    <div class="blog-layout">
+      <article>
+        <header>
+          <h1>Bonus: One million documents</h1>
+          <div class="post-meta">
+            <span class="meta-item">09 Dec 2026</span>
+            <span class="meta-sep">·</span>
+            <span class="meta-item">SearchGO</span>
+          </div>
+          <div class="post-tags"><span class="tag">#Go</span>
 <span class="tag">#Systems</span>
 <span class="tag">#Information Retrieval</span></div>
-            </header>
+        </header>
 
 <link rel="stylesheet" href="/assets/css/searchgo.css">
 <script defer src="/assets/js/searchgo-data.js"></script>
@@ -137,12 +126,10 @@
 <p>Plot throughput and P99 against both document count and posting count, and compare index bytes per posting. Build a CPU profile of a broad query at 60k and 1M. Does the hot path change? Are you spending time in scoring, cursor advancement, allocation, or memory access? Don't invent the answer based on the graph. Use the profiler. If you add lazy decoding or segmented indexes, compare against the original engine with identical retrieval semantics before interpreting any speedup.</p>
 <p><strong>Final deliverable:</strong> your own engine, an independent correctness oracle, a documented storage format, a working search UI, and a benchmark report whose claims match the data. The fact that you built a search engine is interesting; the fact that you can explain and verify how it works is even more useful.</p>
 <nav class="sg-nav" aria-label="Chapter navigation"><a href="/blogs/searchgo/">← Series home</a><a href="/blogs/searchgo/day-10/">← Previous</a></nav>
-          </article>
+      </article>
 
-          <aside class="toc"></aside>
-        </div>
-      </div>
-    </section>
+      <aside class="toc"></aside>
+    </div>
   </main>
 
   <script src="../../../assets/data/site.js"></script>
