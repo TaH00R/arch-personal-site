@@ -14,7 +14,7 @@ Obviously I had to check the first part.
 
 So I wrote a solver for the One Billion Row Challenge in it, tuned it until I ran out of ideas, and then ported the same thing to 13 other languages. Otherwise "Blood is fast" is just me reading a README back to you.
 
-I built all of this with Claude Code, including the solver, the ports, the benchmarks and this write-up.
+I built all of this with Claude Code, including the solver, the ports, the benchmarks and this write-up. <- (literally not true i wrote ts, jst asked it to improve the quality, why this claude taking credit, yes it did the code related work but fym writeup 💢)
 
 <div class="stat-row">
 <div><strong>1 billion</strong><span>rows, 13.8 GB of text</span></div>
