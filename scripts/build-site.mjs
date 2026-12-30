@@ -122,14 +122,18 @@ function tagList(tags, className) {
 }
 
 function listingRow(post) {
-  return `      <li>
-        <a class="post-card" href="${post.slug}/">
-          <time datetime="${post.date}">${post.displayDate}</time>
-          <h2>${escape(post.listingTitle ?? post.title)}</h2>
-          <p>${escape(post.listingDescription ?? post.description)}</p>
-          <span class="post-tags">${tagList(post.listingTags ?? post.tags, "tag")}</span>
-        </a>
-      </li>`;
+  return `          <div class="ls-row">
+            <span class="ls-perms">drwxr-xr-x</span>
+            <span class="ls-size">--</span>
+            <span class="ls-date">${post.date}</span>
+            <span class="ls-name">
+              <a class="ls-dir" href="${post.slug}/">${post.slug}</a>
+              <span class="ls-title">${escape(post.listingTitle ?? post.title)}</span>
+              <span class="ls-desc">${escape(post.listingDescription ?? post.description)}</span>
+              <span class="ls-tags">${tagList(post.listingTags ?? post.tags, "t")}</span>
+            </span>
+            <span class="ls-meta">available</span>
+          </div>`;
 }
 
 async function readExisting(path) {
@@ -159,6 +163,8 @@ for await (const file of walkFiles(postsDir)) {
 }
 posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
+const prompt = escape(`${site.name}@${site.hostname}`);
+// The listing is a terminal window. Posts are plain documents.
 function renderPage(main, post) {
   const blogHome = post ? "../".repeat(post.slug.split("/").length) : "";
   const prefix = blogHome + "../";
@@ -182,7 +188,10 @@ function renderPage(main, post) {
     pageTitle: escape(`${post ? post.pageTitle ?? post.title : "blog"} • ${site.name}`),
     description: post ? `  <meta name="description" content="${escape(post.description)}" />\n` : "",
     cwd: post ? `~/blog/${post.slug}` : "~/blog",
-    postStyles: post ? '  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />\n' : "",
+    bodyClass: post ? ' class="reading-page"' : "",
+    wallpaper: post ? "" : '  <div class="wallpaper" aria-hidden="true"></div>\n',
+    postStyles: post ? `  <link rel="stylesheet" href="${prefix}assets/css/blog.css" />\n` +
+      '  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css" />\n' : "",
     main: main.trimEnd(),
     siteScripts,
     postScripts,
@@ -192,6 +201,8 @@ function renderPage(main, post) {
 const listedPosts = posts.filter((post) => !post.slug.includes("/") && post.seriesChapter !== true);
 const output = new Map();
 output.set(join(blogDir, "index.html"), renderPage(fill(index, {
+  prompt,
+  count: listedPosts.length,
   rows: listedPosts.map(listingRow).join("\n\n"),
 })));
 

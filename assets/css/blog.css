@@ -737,9 +737,7 @@ pre:has(.code-tab-bar) .code-copy-btn {
 }
 
 @media (max-width: 1099px) {
-  .reading article,
-  .blog-intro,
-  .post-list { margin-inline: auto; }
+  .reading article { margin-inline: auto; }
 }
 
 @media (max-width: 768px) {
@@ -759,41 +757,6 @@ pre:has(.code-tab-bar) .code-copy-btn {
 
   .reading-page .player :is(.pl-art, .pl-metaline, .dot-yellow, .dot-green) { display: none; }
 }
-
-/* Post list */
-.blog-intro,
-.post-list {
-  max-width: 740px;
-  margin-inline: auto;
-}
-
-.post-list {
-  list-style: none;
-  padding: 0;
-}
-
-.post-list li { margin: 0; }
-
-.post-card {
-  display: block;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border);
-}
-
-.reading a.post-card { text-decoration: none; }
-
-.post-card time {
-  color: var(--subtext);
-  font-size: .86rem;
-}
-
-.reading .post-card h2 {
-  margin: .25rem 0 .4rem;
-  color: var(--text);
-}
-
-.reading .post-card:hover h2 { color: var(--lavender); }
-.reading .post-card p { margin: 0; }
 
 /* ============================================================
    CHARTS AND FIGURES

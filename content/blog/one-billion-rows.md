@@ -4,6 +4,7 @@ date: "2026-12-30"
 description: "I wrote a One Billion Row Challenge solver in Blood, a pre-alpha language, then ported it to 13 other languages to see how much of the speed came from the language."
 tags: ["Blood", "SIMD", "Performance", "Benchmarking"]
 pageTitle: "One Billion Rows in Blood"
+listingDescription: "One Billion Row Challenge solver in Blood, ported to 13 other languages"
 categories: ["Systems", "Benchmarking"]
 ---
 

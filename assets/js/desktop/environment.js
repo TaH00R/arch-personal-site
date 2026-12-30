@@ -5,7 +5,7 @@ const SITE = DATA.site || {};
 const USER = SITE.name || "TaHooR";
 const HOMEP = SITE.home || "/home/tahoor";
 const HOME = body.dataset.cwd === "~";
-// Blog pages are plain documents, so they never get windows either.
+// Blog posts are plain documents, so they never get windows either.
 const READING = body.classList.contains("reading-page");
 const isMobile = () => READING || window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
 const storage = {
