@@ -377,6 +377,69 @@ Ho Chi Minh City;18.4</code></pre>
 <li>For the billion-row runs, the file was dropped from the page cache every time.</li>
 <li>Every version was tested against a separate, simple Python implementation on hundreds of small files, many of them deliberately broken. All 14 also match the published answer for the billion-row file.</li>
 </ul>
+<p>These are the versions I used, on 30 December 2026. Blood changes quickly, so a newer release may give different numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blood</td>
+<td>0.0.26</td>
+</tr>
+<tr>
+<td>C, C++</td>
+<td>clang 23.1.7</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>1.100.1</td>
+</tr>
+<tr>
+<td>Zig</td>
+<td>0.17.1</td>
+</tr>
+<tr>
+<td>D</td>
+<td>LDC 1.43.0</td>
+</tr>
+<tr>
+<td>Odin</td>
+<td>dev-2026-12a</td>
+</tr>
+<tr>
+<td>Swift</td>
+<td>6.4.4</td>
+</tr>
+<tr>
+<td>Go</td>
+<td>1.27.5</td>
+</tr>
+<tr>
+<td>C#</td>
+<td>.NET 11.0.1</td>
+</tr>
+<tr>
+<td>Julia</td>
+<td>1.13.6</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>Temurin 27.0.1.1</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Node.js 26.15.0</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>CPython 3.14.10</td>
+</tr>
+</tbody>
+</table>
 <p>And what this <strong>doesn't</strong> show: which language is fastest in general. It's one workload on one CPU, and I tuned the design in Blood first, so the ports got less attention. If you know how to make one of them faster, please do.</p>
 <h2 id="verdict">So, Is Blood Fast?</h2>
 <p>Yes. It keeps up with C and Rust on this, and I never had to use its unsafe module to get there. Being fair, its ownership checker has known gaps, so &quot;safe&quot; comes with a small asterisk for now.</p>

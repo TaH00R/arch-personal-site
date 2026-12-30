@@ -280,6 +280,24 @@ This is also why I don't trust most language benchmarks. If I had stopped at the
 - For the billion-row runs, the file was dropped from the page cache every time.
 - Every version was tested against a separate, simple Python implementation on hundreds of small files, many of them deliberately broken. All 14 also match the published answer for the billion-row file.
 
+These are the versions I used, on 30 December 2026. Blood changes quickly, so a newer release may give different numbers.
+
+| Language | Version |
+|---|---|
+| Blood | 0.0.26 |
+| C, C++ | clang 23.1.7 |
+| Rust | 1.100.1 |
+| Zig | 0.17.1 |
+| D | LDC 1.43.0 |
+| Odin | dev-2026-12a |
+| Swift | 6.4.4 |
+| Go | 1.27.5 |
+| C# | .NET 11.0.1 |
+| Julia | 1.13.6 |
+| Java | Temurin 27.0.1.1 |
+| JavaScript | Node.js 26.15.0 |
+| Python | CPython 3.14.10 |
+
 And what this **doesn't** show: which language is fastest in general. It's one workload on one CPU, and I tuned the design in Blood first, so the ports got less attention. If you know how to make one of them faster, please do.
 
 ## So, Is Blood Fast? {#verdict}
