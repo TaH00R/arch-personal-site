@@ -89,7 +89,7 @@ priv fn semi_at(raw: simd<u8, 32>) -> u32 {
 
 Blood has SIMD vectors as ordinary types, which keeps this kind of code short. Compare all 32 bytes, squash the result into a bitmask, count the zeros.
 
-I can't take credit for the whole idea. The eight cursors, the 32-byte name keys and the vector parsing come from studying the solver in Blood's own repository. The block mapping, the seed search below, the long-name handling and the way values move out of the vectors are mine.
+I can't take credit for the whole idea. The eight cursors, the 32-byte name keys and the vector parsing come from studying the solver in Blood's own repository. [Further down](#different) is a list of what I do differently.
 
 ### Picking a hash that doesn't collide
 
@@ -148,6 +148,28 @@ On the standard file the lead over upstream is small. On a quiet machine it came
 </div>
 <figcaption>All three files cached. From disk, on the billion-row file, the two are tied.</figcaption>
 </figure>
+
+## What's Different From Upstream's Solver {#different}
+
+The two solvers share a lot. Both run eight cursors with SIMD, both keep names in a 32,768-slot table, both check every row, and neither uses Blood's unsafe module. So where does the gap come from?
+
+| | Upstream | Mine |
+|---|---|---|
+| Piece of the file mapped at once | 32 MiB per worker | 2 MiB per worker |
+| Hash | Fixed, from the first 8 bytes and the length | From the first 16 bytes, with a seed picked for the names in the file |
+| Two names want the same slot | The second one always takes the slow path | It moves to the next free slot and is found from the fast loop |
+| Names of 32 bytes or more | Same slow path, shared with everything else that missed | Their own table |
+| Getting eight values out of a vector | One lane at a time | One write to memory, then eight loads |
+
+**The smaller pieces** are mostly about memory. On the billion-row file, upstream peaks at 324 MiB and mine at 46.
+
+**The slot rule** helps with 10,000 stations. The rows are handled in groups of eight, so one name in the wrong place sends all eight down the slow path, including the seven that were fine. With that many names, some always end up in the wrong place. Looking them up inside the fast loop took that file from 142 to 131 ms.
+
+**The long-name table** is for the third file. A name of 32 bytes or more doesn't fit in the fast table in either solver. Together with the slot rule, giving those names their own table took that file from 299 to 189 ms.
+
+That doesn't explain the whole gap on the 10,000-station file. I was already ahead there before the slot rule went in, and I haven't measured how much each of the other differences adds.
+
+None of this makes upstream's solver bad. On the standard file it's 4% behind, and on the full billion rows from disk the two are tied. Mine just falls apart less when the data gets awkward.
 
 ## Then I Ported It to 13 Other Languages {#languages}
 

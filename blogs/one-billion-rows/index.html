@@ -121,7 +121,7 @@ Ho Chi Minh City;18.4</code></pre>
     (raw == std.simd.u8x32.splat(';')).bitmask().trailing_zeros()
 }</code></pre>
 <p>Blood has SIMD vectors as ordinary types, which keeps this kind of code short. Compare all 32 bytes, squash the result into a bitmask, count the zeros.</p>
-<p>I can't take credit for the whole idea. The eight cursors, the 32-byte name keys and the vector parsing come from studying the solver in Blood's own repository. The block mapping, the seed search below, the long-name handling and the way values move out of the vectors are mine.</p>
+<p>I can't take credit for the whole idea. The eight cursors, the 32-byte name keys and the vector parsing come from studying the solver in Blood's own repository. <a href="#different">Further down</a> is a list of what I do differently.</p>
 <h3>Picking a hash that doesn't collide</h3>
 <p>Station names go into a hash table with 32,768 slots. With 413 stations you'd think collisions wouldn't matter, but usually two or three names land on a taken slot. Those names come up millions of times, and every time, the CPU guesses the branch wrong.</p>
 <p>So each worker looks at the names it has actually seen and tries different hash seeds until none of them collide. It takes almost no time, since there are only a few hundred names. Branch misses on the 100-million-row file went from 957,000 to 38,000.</p>
@@ -170,6 +170,49 @@ Ho Chi Minh City;18.4</code></pre>
 </div>
 <figcaption>All three files cached. From disk, on the billion-row file, the two are tied.</figcaption>
 </figure>
+<h2 id="different">What's Different From Upstream's Solver</h2>
+<p>The two solvers share a lot. Both run eight cursors with SIMD, both keep names in a 32,768-slot table, both check every row, and neither uses Blood's unsafe module. So where does the gap come from?</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Upstream</th>
+<th>Mine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Piece of the file mapped at once</td>
+<td>32 MiB per worker</td>
+<td>2 MiB per worker</td>
+</tr>
+<tr>
+<td>Hash</td>
+<td>Fixed, from the first 8 bytes and the length</td>
+<td>From the first 16 bytes, with a seed picked for the names in the file</td>
+</tr>
+<tr>
+<td>Two names want the same slot</td>
+<td>The second one always takes the slow path</td>
+<td>It moves to the next free slot and is found from the fast loop</td>
+</tr>
+<tr>
+<td>Names of 32 bytes or more</td>
+<td>Same slow path, shared with everything else that missed</td>
+<td>Their own table</td>
+</tr>
+<tr>
+<td>Getting eight values out of a vector</td>
+<td>One lane at a time</td>
+<td>One write to memory, then eight loads</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The smaller pieces</strong> are mostly about memory. On the billion-row file, upstream peaks at 324 MiB and mine at 46.</p>
+<p><strong>The slot rule</strong> helps with 10,000 stations. The rows are handled in groups of eight, so one name in the wrong place sends all eight down the slow path, including the seven that were fine. With that many names, some always end up in the wrong place. Looking them up inside the fast loop took that file from 142 to 131 ms.</p>
+<p><strong>The long-name table</strong> is for the third file. A name of 32 bytes or more doesn't fit in the fast table in either solver. Together with the slot rule, giving those names their own table took that file from 299 to 189 ms.</p>
+<p>That doesn't explain the whole gap on the 10,000-station file. I was already ahead there before the slot rule went in, and I haven't measured how much each of the other differences adds.</p>
+<p>None of this makes upstream's solver bad. On the standard file it's 4% behind, and on the full billion rows from disk the two are tied. Mine just falls apart less when the data gets awkward.</p>
 <h2 id="languages">Then I Ported It to 13 Other Languages</h2>
 <p>Beating one other program says nothing about the language. For that, everyone has to run the same algorithm.</p>
 <p>Ten of the ports do: C, C++, Rust, Zig, D, Odin, Swift, Go, C# and Julia all run the same eight-lane loop with the same tables. The other three don't, quite. Java parses its values one row at a time, JavaScript has no SIMD at all, and Python would take forever in a normal loop, so its version pushes every row through built-ins written in C.</p>
