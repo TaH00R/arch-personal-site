@@ -3,11 +3,11 @@
   window.TAHOOR_DATA.skills = [
     {
       name: "languages",
-      description: "C · C++ · Go · Python · Java · TypeScript · JavaScript · Dart",
+      description: "C · C++ · Go · Rust · Python · Java · TypeScript · JavaScript · Dart",
     },
     {
       name: "frameworks",
-      description: "Spring Boot · FastAPI · Flutter · Next.js · Node.js · Express · Three.js · React Three Fiber",
+      description: "Spring Boot · FastAPI · Flutter · React · Next.js · Node.js · Express · Three.js · React Three Fiber",
     },
     {
       name: "databases",
@@ -15,7 +15,7 @@
     },
     {
       name: "ml / data",
-      description: "PyTorch · TensorFlow · OpenCV · NumPy · Pandas · Scikit-learn · Matplotlib",
+      description: "PyTorch · OpenCV · NumPy · Pandas · Scikit-learn · Matplotlib",
     },
     {
       name: "tools",

@@ -3,8 +3,8 @@
   window.TAHOOR_DATA.about = {
     short: [
       "computer science @ IIIT Guwahati, 2025 — 2029.",
-      "building YEET, a gameplay intelligence engine, plus search engines, network tools and other systems stuff.",
-      "currently getting deeper into Rust, system design and operating systems.",
+      "i build things i find fun. next up: a custom db, and a chess engine that stores its data as queries.",
+      "currently working on an ML handbook (early stages, private for now), and getting deeper into Rust, system design and operating systems.",
       "Arch Linux + Hyprland + terminal enjoyer.",
     ],
     long: [
@@ -41,6 +41,15 @@
           links: [{ label: "github", url: "https://github.com/TechnicalBoard-IIITG/js-react-curriculum" }],
         },
         {
+          text: "wrote a 16-page programming study guide covering seven languages, Git and what to learn each semester",
+          links: [{ label: "pdf", url: "https://portfolio.tahoor.dev/iiitg-programming-study-guide.pdf" }],
+        },
+        { text: "created a 16-part roadmap series covering web, app, AI/ML, security, systems, DevOps, game development and DSA" },
+        {
+          text: "co-developed the Technical Board's website, with club pages, an admin panel and event registration",
+          links: [{ label: "github", url: "https://github.com/TechnicalBoard-IIITG/tech-board-website" }],
+        },
+        {
           text: "tech head for Yuvaan, the cultural fest. mentored 7 juniors to build its website",
           links: [
             { label: "website", url: "https://yuvaan.org.in" },
@@ -62,7 +71,7 @@
       description: "various projects",
       points: [
         {
-          text: "bug fixes, documentation improvements and feature implementations",
+          text: "bug fixes, documentation improvements and feature implementations; 10 merged PRs across 8 repositories (as of Dec 31, 2026)",
           links: [
             { label: "merged PRs", url: "https://github.com/search?q=author%3ATaH00R+is%3Apr+is%3Amerged+-user%3ATaH00R&type=pullrequests" },
           ],
